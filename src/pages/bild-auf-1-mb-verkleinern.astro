@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareSchema, type Crumb, type FaqItem } from '../lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Werkzeuge', href: '/werkzeuge/' },
+  { name: 'Bild komprimieren', href: '/bild-komprimieren/' },
+  { name: 'Bild auf 1 MB verkleinern', href: '/bild-auf-1-mb-verkleinern/' }
+];
+
+const steps = [
+  {
+    title: 'Bild auswählen',
+    text: 'Datei in das Feld oben ziehen oder anklicken. JPG, PNG und WebP bis 100 MB werden direkt im Browser geöffnet – nichts wird hochgeladen.'
+  },
+  {
+    title: 'Zielgröße eintragen',
+    text: 'Trage 1 bei Zielgröße ein und lasse die Einheit auf MB. Das Werkzeug rechnet selbst nach unten, bis die Datei unter der Grenze bleibt – du musst die Qualitätsstufe nicht raten.'
+  },
+  {
+    title: 'Komprimieren und Ergebnis prüfen',
+    text: 'Nach dem Durchlauf steht in der Meldung, welche Qualitätsstufe und welche Auflösung tatsächlich nötig waren. Beides zusammen erklärt, warum die Datei jetzt klein genug ist.'
+  },
+  {
+    title: 'Herunterladen und hochladen',
+    text: 'Die Datei heißt automatisch „…-1mb.jpg“. Lade sie dort hoch, wo die Grenze gilt – das Original bleibt auf deinem Gerät unverändert.'
+  }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Reicht 1 MB für ein Foto in guter Qualität?',
+    a: 'In den meisten Fällen ja. Ein Foto mit 3000 × 2000 Pixeln liegt als JPG bei Qualitätsstufe 85 typischerweise zwischen 1,2 und 2,5 MB. Auf 1 MB kommt man bei dieser Größe meist schon durch eine Qualitätsstufe um 75, ohne dass die Auflösung angetastet werden muss. Erst bei sehr detailreichen Motiven – Laub, Stoffmuster, Konzertfotos mit Körnung – wird zusätzlich etwas Fläche fällig.'
+  },
+  {
+    q: 'Sind 1 MB gleich 1000 KB?',
+    a: 'Nicht ganz. Das Werkzeug rechnet mit 1 MB = 1024 KB, weil Betriebssysteme und die meisten Upload-Filter so zählen. Gegenüber der dezimalen Lesart (1 MB = 1000 KB) ist das rund 4,8 Prozent strenger – die Datei landet also sicher unter der Grenze, egal welche Zählweise die Gegenseite verwendet. Wer exakt an einer Grenze hängt, gibt besser 950 KB ein und hat damit fünf Prozent Luft.'
+  },
+  {
+    q: 'Wird mein Bild dabei unscharf?',
+    a: 'Bei 1 MB ist der Spielraum groß genug, dass in der Regel nur die Qualitätsstufe sinkt und die Pixelzahl bleibt. Sichtbar weich wird es erst, wenn die Datei zusätzlich verkleinert werden musste – das steht dann ausdrücklich in der Ergebniszeile, inklusive der neuen Pixelmaße. Wenn dort „Auflösung auf … verkleinert“ steht, lohnt ein Blick auf die 100-Prozent-Ansicht vor dem Upload.'
+  },
+  {
+    q: 'Warum ist mein Bild schon unter 1 MB und trotzdem abgelehnt worden?',
+    a: 'Dann lag es fast nie an der Dateigröße. Häufige andere Gründe: Das Portal akzeptiert nur JPG, nicht PNG oder WebP; die Pixelmaße liegen über einer Obergrenze (etwa 4000 Pixel); oder die Datei enthält Metadaten, die der Filter nicht mag. Prüfe in dieser Reihenfolge: Dateityp, Pixelmaße, dann Dateigröße.'
+  },
+  {
+    q: 'Kann ich mehrere Bilder gleichzeitig auf 1 MB bringen?',
+    a: 'Das Werkzeug arbeitet mit einer Datei pro Durchlauf. Bei einer Serie lohnt sich das einzeln: Ein Innenraumfoto und ein Porträt brauchen unterschiedlich viel Budget, und die Rückmeldung pro Datei sagt dir, ob die Qualität noch vertretbar ist. Für Stapel gibt es bewusst keinen Knopf – er verleitet dazu, 40 Bilder ungeprüft zu komprimieren.'
+  },
+  {
+    q: 'Was ist besser: 1 MB mit voller Auflösung oder 1 MB mit weniger Pixeln?',
+    a: 'Für die Bildschirmansicht und für Formulare ist die volle Auflösung mit niedrigerer Qualitätsstufe fast immer die bessere Wahl: Das Motiv bleibt scharf, nur feine Texturen werden glatter. Weniger Pixel bei hoher Qualität wirkt dagegen schnell grob, weil Kanten und Details ganz verschwinden statt nur gröber zu werden. Ausnahme: Wenn das Bild noch weiterbearbeitet wird, ist Auflösung wichtiger als Dateigröße – dann lieber das Original behalten.'
+  },
+  {
+    q: 'Werden die Bilder irgendwo gespeichert?',
+    a: 'Nein. Die Kompression läuft vollständig in deinem Browser über die Zeichenfläche des Systems. Es gibt keinen Upload und keinen Server, der die Datei zwischenspeichert – nach dem Schließen des Tabs ist nichts mehr vorhanden.'
+  }
+];
+
+const jsonLd = [
+  softwareSchema({
+    name: 'Bild auf 1 MB verkleinern',
+    description:
+      'Fotos im Browser unter 1 MB bringen: Zielgröße eintragen, Qualität und Auflösung werden automatisch so gewählt, dass die Datei unter der Grenze bleibt.',
+    path: '/bild-auf-1-mb-verkleinern/'
+  }),
+  howToSchema({
+    name: 'Bild auf 1 MB verkleinern',
+    description:
+      'Eine Bilddatei ohne Upload auf unter 1 MB bringen – über automatisch gewählte Qualitätsstufe und, falls nötig, reduzierte Pixelmaße.',
+    path: '/bild-auf-1-mb-verkleinern/',
+    steps
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bild auf 1 MB verkleinern – Zielgröße automatisch"
+  description="Bild auf unter 1 MB bringen: Zielgröße eintragen, das Werkzeug senkt Qualität und nur falls nötig die Auflösung. Im Browser, ohne Upload, mit Größenanzeige."
+  path="/bild-auf-1-mb-verkleinern/"
+  jsonLd={jsonLd}
+>
+  <ToolShell
+    h1="Bild auf 1 MB verkleinern"
+    lead="1 MB ist die Grenze, die in Formularen, Shop-Uploads und Mailanhängen am häufigsten auftaucht – und die mit einer Qualitätsstufe um 80 meist ohne Auflösungsverlust erreichbar ist. Trage die Grenze ein, den Rest rechnet das Werkzeug aus."
+    toolKey="compress"
+    crumbs={crumbs}
+    faq={faq}
+    steps={steps}
+  >
+    <div slot="tool" class="tool-panel">
+      <div class="dropzone" id="compress-zone">
+        <span class="dropzone__icon"><Icon name="compress" /></span>
+        <span class="dropzone__title">Bild hierher ziehen oder klicken</span>
+        <span class="dropzone__hint">JPG, PNG oder WebP · max. 100 MB</span>
+        <input type="file" id="compress-input" accept="image/png,image/jpeg,image/webp" aria-label="Bilddatei auswählen" />
+      </div>
+
+      <div id="compress-workspace" hidden>
+        <div class="preview">
+          <img id="compress-img" alt="Vorschau des zu komprimierenden Bildes" />
+        </div>
+
+        <div class="controls controls--split">
+          <div class="field field--target" id="compress-target-row">
+            <label for="compress-target">Zielgröße <span class="field__value">Grenze des Portals</span></label>
+            <div class="row">
+              <input
+                type="number"
+                id="compress-target"
+                inputmode="decimal"
+                min="1"
+                step="0.1"
+                value="1"
+                placeholder="z. B. 1"
+                aria-describedby="compress-target-hint"
+              />
+              <div class="segmented" id="compress-target-unit" role="group" aria-label="Einheit der Zielgröße">
+                <button type="button" data-unit="1024" aria-pressed="false">KB</button>
+                <button type="button" data-unit="1048576" aria-pressed="true">MB</button>
+              </div>
+            </div>
+            <p class="small muted" id="compress-target-hint">Pflichtangabe in diesem Modus – das Werkzeug rechnet selbst nach unten.</p>
+          </div>
+
+          <div class="field" id="compress-quality-row">
+            <label for="compress-quality">Qualität <span class="field__value" id="compress-quality-value">80 %</span></label>
+            <input type="range" id="compress-quality" min="10" max="100" step="1" value="80" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="field field--format">
+            <span class="field__label">Ausgabeformat</span>
+            <div class="segmented" id="compress-format" role="group" aria-label="Ausgabeformat">
+              <button type="button" data-format="image/jpeg" aria-pressed="true">JPG</button>
+              <button type="button" data-format="image/png" aria-pressed="false">PNG</button>
+              <button type="button" data-format="image/webp" aria-pressed="false">WebP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3" id="compress-actions">
+          <button class="btn btn--primary" id="compress-apply" type="button">Auf 1 MB bringen</button>
+          <a class="btn btn--download" id="compress-download" download hidden><Icon name="download" />Herunterladen</a>
+          <button class="btn btn--ghost" id="compress-reset" type="button">Anderes Bild</button>
+        </div>
+
+        <div class="result__stats mt-3" id="compress-stats" hidden></div>
+        <div class="notice mt-2" id="compress-notice" hidden role="status"></div>
+      </div>
+    </div>
+
+    <div class="prose mt-4">
+      <h2>Warum 1 MB so oft die Grenze ist</h2>
+      <p>
+        Ein Megabyte ist der Punkt, an dem sich zwei Interessen treffen: Portale wollen viele Dateien
+        pro Nutzer speichern, Absender wollen ein Foto nicht mehrfach verkleinern. Deshalb taucht
+        dieselbe Zahl in Bewerbungsportalen, Shop-Backends, Vereinsverwaltungen und Mailanhängen
+        auf. Praktisch ist sie selten ein Problem: Ein Foto aus einem aktuellen Smartphone hat 12
+        Megapixel und liegt als JPG zwischen 2 und 4 MB – auf 1 MB zu kommen heißt, etwa die Hälfte
+        der Daten wegzulassen. Das geht bei Fotos fast immer über die Qualitätsstufe, ohne dass man
+        die Pixelzahl anfassen muss.
+      </p>
+      <p>
+        Anders als bei 100 KB, wo die Auflösung der eigentliche Hebel ist, bleibt bei 1 MB genug
+        Budget für ein wirklich detailreiches Bild. Wer hier vorschnell die Pixel halbiert, verliert
+        Schärfe, die gar nicht hätte weichen müssen.
+      </p>
+
+      <h2>Qualitätsstufe statt Auflösung – die Reihenfolge ist entscheidend</h2>
+      <p>
+        JPG speichert Bilder in Blöcken von 8 × 8 Pixeln und beschreibt jeden Block mit weniger Daten,
+        je niedriger die Qualitätsstufe steht. Bei 85 Prozent ist der Verlust für das Auge praktisch
+        unsichtbar, bei 75 Prozent sieht man ihn erst in der 100-Prozent-Ansicht, und erst darunter
+        beginnen glatte Flächen zu körnern. Der Weg von 2 MB auf 1 MB liegt fast immer innerhalb
+        dieses Bereichs.
+      </p>
+      <p>
+        Ein halbierter Pixelwert wirkt dagegen sofort: Aus 3000 × 2000 werden 1500 × 1000, und feine
+        Strukturen – Haarsträhnen, Schrift auf einem Schild, Stoffmuster – verschwinden ganz, statt
+        nur gröber zu werden. Deshalb arbeitet das Werkzeug im Zielgrößen-Modus zuerst an der
+        Qualitätsstufe und greift erst dann zur Auflösung, wenn selbst die Untergrenze von 28 Prozent
+        nicht reicht.
+      </p>
+
+      <h2>Was 1 MB an Auflösung trägt</h2>
+      <p>
+        Die folgenden Werte sind Erfahrungswerte für JPG bei Qualitätsstufe 80. Sie schwanken je nach
+        Motiv um bis zu 50 Prozent – ein dunkles Konzertfoto braucht deutlich mehr Daten als ein
+        helles Porträt vor ruhigem Hintergrund.
+      </p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Pixelmaße</th>
+              <th>Typische Größe (Q 80)</th>
+              <th>Bei 1 MB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1920 × 1080</td>
+              <td>etwa 300–500 KB</td>
+              <td>passt bereits ohne Nachregeln</td>
+            </tr>
+            <tr>
+              <td>2500 × 1667</td>
+              <td>etwa 600 KB–1,1 MB</td>
+              <td>meist Qualitätsstufe 75–85 genügt</td>
+            </tr>
+            <tr>
+              <td>3000 × 2000</td>
+              <td>etwa 1,2–2,5 MB</td>
+              <td>Qualitätsstufe 70–80, Auflösung bleibt</td>
+            </tr>
+            <tr>
+              <td>4000 × 3000</td>
+              <td>etwa 2,5–5 MB</td>
+              <td>Qualitätsstufe 60–70 oder leichte Verkleinerung</td>
+            </tr>
+            <tr>
+              <td>6000 × 4000</td>
+              <td>etwa 5–12 MB</td>
+              <td>Auflösung wird mit hoher Wahrscheinlichkeit reduziert</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Die Werte gelten für Kamera-Fotos. Screenshots mit großen einfarbigen Flächen sind deutlich
+        kleiner, Textscans größer als erwartet – Schrift ist für den Kompressor teuer, weil jede Kante
+        ein Detail ist.
+      </p>
+
+      <h2>1 MB ist nicht gleich 1.000.000 Bytes</h2>
+      <p>
+        Je nach Gegenstelle bedeutet „1 MB“ entweder 1.000.000 Bytes oder 1.048.576 Bytes – ein
+        Unterschied von knapp fünf Prozent. Das Werkzeug rechnet mit der strengeren Variante, also
+        1024 KB. Damit liegt die Datei in beiden Lesarten unter der Grenze. Wenn ein Formular die
+        Grenze besonders hart prüft und die Datei trotzdem abgelehnt wird, hilft es, statt 1 MB
+        direkt 950 KB einzutragen: Der Unterschied ist optisch nicht messbar, der Abstand zur Grenze
+        aber eindeutig.
+      </p>
+
+      <h2>Wann 1 MB nicht das richtige Ziel ist</h2>
+      <p>
+        Für den Druck. Ein Bild mit 1 MB hat bei 300 dpi eine sinnvolle Fläche von etwa 13 × 18 cm –
+        für ein Einzelabzug knapp ausreichend, für alles darüber zu wenig. Wer dieselbe Datei auch
+        drucken will, sollte das Original behalten und nur für den Upload eine Kopie erzeugen.
+        Dasselbe gilt für Bilder, die später weiterbearbeitet werden: Jede JPG-Kompression verliert
+        Information, und wiederholtes Speichern summiert die Verluste.
+      </p>
+      <p>
+        Für Grafiken mit Schrift, Screenshots von Formularen und alles mit Transparenz ist PNG die
+        bessere Wahl – dort arbeitet der Zielgrößen-Modus nur über die Auflösung, weil PNG verlustfrei
+        speichert und eine Qualitätsstufe gar nicht kennt. Das Ergebnis steht in der Meldung; wenn
+        die Schrift dabei zu klein wird, ist eine Aufteilung auf zwei Bilder meist sinnvoller als
+        weitere Kompression.
+      </p>
+
+      <h2>Verwandte Anleitungen</h2>
+      <ul>
+        <li><a href="/bild-auf-500-kb-verkleinern/">Bild auf 500 KB verkleinern</a> – die nächste Stufe, meist noch ohne Auflösungsverlust erreichbar.</li>
+        <li><a href="/bild-auf-200-kb-verkleinern/">Bild auf 200 KB verkleinern</a> – hier muss die Auflösung fast immer mit.</li>
+        <li><a href="/bild-fuer-e-mail-verkleinern/">Bild für E-Mail verkleinern</a> – mehrere Fotos in einem Anhang statt eines pro Mail.</li>
+        <li><a href="/bild-komprimieren/">Bild komprimieren</a> – das Werkzeug ohne feste Zielgröße, mit Formatauswahl.</li>
+        <li><a href="/bildgroesse-aendern/">Bildgröße ändern</a> – Pixelmaße exakt setzen, bevor du komprimierst.</li>
+      </ul>
+    </div>
+  </ToolShell>
+
+  <script>
+    import '../scripts/tools/compress';
+  </script>
+</BaseLayout>

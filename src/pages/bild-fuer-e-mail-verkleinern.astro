@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareSchema, type Crumb, type FaqItem } from '../lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Werkzeuge', href: '/werkzeuge/' },
+  { name: 'Bild komprimieren', href: '/bild-komprimieren/' },
+  { name: 'Bild für E-Mail verkleinern', href: '/bild-fuer-e-mail-verkleinern/' }
+];
+
+const steps = [
+  {
+    title: 'Bild auswählen',
+    text: 'Datei in das Feld oben ziehen. Das Bild bleibt auf deinem Gerät – gerade bei Anhängen an Kunden oder Behörden ist das der relevante Unterschied zu Online-Diensten mit Upload.'
+  },
+  {
+    title: 'Zielgröße wählen',
+    text: 'Vorbelegt sind 500 KB pro Foto. Das ist der Wert, bei dem ein Foto in der Mailvorschau noch scharf wirkt und zehn Bilder zusammen unter 5 MB bleiben. Für einzelne Belege reichen auch 200 KB.'
+  },
+  {
+    title: 'Komprimieren und Größe ablesen',
+    text: 'Nach dem Lauf steht in der Meldung, welche Qualitätsstufe und Auflösung nötig waren. Wenn dort eine Auflösung unter 1200 Pixeln erscheint, ist das Foto für den Empfänger nur noch als Beleg brauchbar, nicht als Ansicht.'
+  },
+  {
+    title: 'Herunterladen und anhängen',
+    text: 'Die Datei landet als „…-500kb.jpg“ im Downloadordner. Mehrere Fotos einzeln durchlaufen lassen – der Dateiname zeigt danach, welche Größe jede hat.'
+  }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Wie groß sollte ein Foto für eine E-Mail sein?',
+    a: 'Pro Foto 200 bis 500 KB, wenn es nur angesehen werden soll. Für Belege und Dokumente reichen 150 bis 250 KB. Der Grund ist nicht die Anhangsgrenze eines einzelnen Anbieters, sondern die Summe: Fünf Handyfotos mit je 4 MB ergeben 20 MB, und damit liegt man bereits an der Grenze der meisten Postfächer – auch wenn das eigene Konto mehr erlaubt.'
+  },
+  {
+    q: 'Wie viele Fotos passen in einen Anhang?',
+    a: 'Als Orientierung: 10 Fotos à 500 KB ergeben 5 MB und gehen überall durch. 20 Fotos à 2 MB ergeben 40 MB und scheitern bei den meisten Empfängern. Wenn es mehr Bilder sein müssen, ist ein Link auf einen Ordner oder eine PDF-Datei mit mehreren Seiten der bessere Weg als ein immer größerer Anhang.'
+  },
+  {
+    q: 'Warum kommt meine Mail beim Empfänger nicht an, obwohl der Versand geklappt hat?',
+    a: 'Weil die Grenze beim Empfänger gilt, nicht bei dir. Ein Postfach mit 10 MB Annahmegrenze weist eine 15-MB-Mail ab – teils mit einer bounce-Mail Tage später, teils ohne jede Rückmeldung. Wer große Anhänge verschickt, hat keine Gewissheit, dass sie ankommen. Kleinere Dateien lösen das Problem zuverlässiger als jede Rückfrage.'
+  },
+  {
+    q: 'Soll ich Fotos als Anhang oder direkt im Text einfügen?',
+    a: 'Für Dokumente, die weiterverarbeitet werden sollen (Bewerbung, Behörde, Steuerberater): als Anhang, damit die Datei unverändert ankommt. Für Fotos, die nur angesehen werden: eingebettet, weil der Empfänger sie ohne Klick sieht. Eingebettete Bilder werden von vielen Programmen zusätzlich verkleinert – die Anhangsvariante bleibt die verlässlichere, wenn es auf die Datei ankommt.'
+  },
+  {
+    q: 'Verliert das Bild sichtbar Qualität bei 500 KB?',
+    a: 'Bei einem Foto mit 2000 bis 2500 Pixeln Kantenlänge nicht. Dort liegt die Qualitätsstufe typischerweise zwischen 78 und 88 Prozent, und der Unterschied zum Original ist erst in der 100-Prozent-Ansicht erkennbar. Sichtbar wird es erst, wenn zusätzlich die Auflösung reduziert werden musste – das steht in der Ergebniszeile.'
+  },
+  {
+    q: 'Werden die Bilder auf einen Server geladen?',
+    a: 'Nein. Die Verarbeitung läuft vollständig im Browser. Gerade bei Anhängen mit Ausweisen, Rechnungen oder Verträgen ist das der Grund, dieses Werkzeug einem Dienst mit Upload vorzuziehen: Es gibt keine Kopie außerhalb deines Geräts.'
+  }
+];
+
+const jsonLd = [
+  softwareSchema({
+    name: 'Bild für E-Mail verkleinern',
+    description:
+      'Fotos für den Mailanhang im Browser auf 200 bis 500 KB bringen: Zielgröße eintragen, Qualität und Auflösung werden automatisch angepasst.',
+    path: '/bild-fuer-e-mail-verkleinern/'
+  }),
+  howToSchema({
+    name: 'Bild für E-Mail verkleinern',
+    description:
+      'Ein Foto ohne Upload so verkleinern, dass es als Mailanhang zuverlässig ankommt – mit passender Zielgröße pro Bild.',
+    path: '/bild-fuer-e-mail-verkleinern/',
+    steps
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bild für E-Mail verkleinern – Anhänge ohne Limit"
+  description="Fotos für den Mailanhang auf 200 bis 500 KB bringen: Zielgröße eintragen, Qualität und Auflösung werden automatisch angepasst. Im Browser, ohne Upload."
+  path="/bild-fuer-e-mail-verkleinern/"
+  jsonLd={jsonLd}
+>
+  <ToolShell
+    h1="Bild für E-Mail verkleinern"
+    lead="Ein einzelnes Foto ist selten das Problem – fünf Fotos aus der Handykamera sind es sofort. Stelle eine Zielgröße pro Bild ein, dann bleibt der Anhang klein genug für jedes Postfach."
+    toolKey="compress"
+    crumbs={crumbs}
+    faq={faq}
+    steps={steps}
+  >
+    <div slot="tool" class="tool-panel">
+      <div class="dropzone" id="compress-zone">
+        <span class="dropzone__icon"><Icon name="compress" /></span>
+        <span class="dropzone__title">Bild hierher ziehen oder klicken</span>
+        <span class="dropzone__hint">JPG, PNG oder WebP · max. 100 MB</span>
+        <input type="file" id="compress-input" accept="image/png,image/jpeg,image/webp" aria-label="Bilddatei auswählen" />
+      </div>
+
+      <div id="compress-workspace" hidden>
+        <div class="preview">
+          <img id="compress-img" alt="Vorschau des zu komprimierenden Bildes" />
+        </div>
+
+        <div class="controls controls--split">
+          <div class="field field--target" id="compress-target-row">
+            <label for="compress-target">Zielgröße <span class="field__value">pro Foto</span></label>
+            <div class="row">
+              <input
+                type="number"
+                id="compress-target"
+                inputmode="numeric"
+                min="1"
+                step="50"
+                value="500"
+                placeholder="z. B. 500"
+                aria-describedby="compress-target-hint"
+              />
+              <div class="segmented" id="compress-target-unit" role="group" aria-label="Einheit der Zielgröße">
+                <button type="button" data-unit="1024" aria-pressed="true">KB</button>
+                <button type="button" data-unit="1048576" aria-pressed="false">MB</button>
+              </div>
+            </div>
+            <p class="small muted" id="compress-target-hint">500 KB pro Bild ist ein guter Standard für Anhänge.</p>
+          </div>
+
+          <div class="field" id="compress-quality-row">
+            <label for="compress-quality">Qualität <span class="field__value" id="compress-quality-value">80 %</span></label>
+            <input type="range" id="compress-quality" min="10" max="100" step="1" value="80" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="field field--format">
+            <span class="field__label">Ausgabeformat</span>
+            <div class="segmented" id="compress-format" role="group" aria-label="Ausgabeformat">
+              <button type="button" data-format="image/jpeg" aria-pressed="true">JPG</button>
+              <button type="button" data-format="image/png" aria-pressed="false">PNG</button>
+              <button type="button" data-format="image/webp" aria-pressed="false">WebP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3" id="compress-actions">
+          <button class="btn btn--primary" id="compress-apply" type="button">Für E-Mail verkleinern</button>
+          <a class="btn btn--download" id="compress-download" download hidden><Icon name="download" />Herunterladen</a>
+          <button class="btn btn--ghost" id="compress-reset" type="button">Anderes Bild</button>
+        </div>
+
+        <div class="result__stats mt-3" id="compress-stats" hidden></div>
+        <div class="notice mt-2" id="compress-notice" hidden role="status"></div>
+      </div>
+    </div>
+
+    <div class="prose mt-4">
+      <h2>Nicht der einzelne Anhang ist das Problem, sondern die Summe</h2>
+      <p>
+        Die üblichen Postfächer nehmen Anhänge bis etwa 20 bis 25 MB an. Das klingt großzügig, bis
+        man zusammenzählt: Ein Foto aus einem aktuellen Smartphone liegt bei 2 bis 5 MB. Vier davon
+        sind ein Anhang von 8 bis 20 MB – und die Empfängerseite ist oft strenger als die eigene.
+        Besonders ärgerlich daran: Der Versand klappt trotzdem, die Ablehnung kommt erst beim
+        Empfänger, manchmal als unverständliche Fehlermeldung Tage später.
+      </p>
+      <p>
+        Kleinere Dateien lösen das zuverlässiger als jede Rückfrage. Ein Foto mit 500 KB ist in der
+        Mailvorschau scharf, lässt sich zoomen und ausdrucken – und zehn davon bleiben zusammen unter
+        5 MB, also weit unter jeder Grenze.
+      </p>
+
+      <h2>Die richtige Zielgröße pro Foto</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Zielgröße</th>
+              <th>Typische Auflösung</th>
+              <th>Geeignet für</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>150–200 KB</td>
+              <td>900–1100 px</td>
+              <td>Belege, Rechnungen, Ausweise – es muss lesbar sein, nicht schön</td>
+            </tr>
+            <tr>
+              <td>300–500 KB</td>
+              <td>1400–2000 px</td>
+              <td>Fotos für Kunden, Familie, Bewerbung – der Standardfall</td>
+            </tr>
+            <tr>
+              <td>800 KB–1 MB</td>
+              <td>2000–2800 px</td>
+              <td>wenn der Empfänger das Bild weiterverwenden will</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Diese Werte gelten für JPG. PNG ist für Fotos der falsche Weg: Bei gleicher Dateigröße bleibt
+        deutlich weniger Auflösung übrig, weil PNG verlustfrei speichert.
+      </p>
+
+      <h2>Fünf Fotos in einem Anhang: so bleibt es handhabbar</h2>
+      <p>
+        Bei mehreren Bildern ist nicht die Kompression das Problem, sondern die Reihenfolge. Erst
+        alle Fotos auf dieselbe Zielgröße bringen, dann gemeinsam anhängen – nicht wild gemischt aus
+        Original und verkleinerter Version. Der Dateiname hilft dabei: Das Werkzeug hängt die
+        Zielgröße automatisch an, aus „IMG_4821.jpg“ wird „IMG_4821-500kb.jpg“. So ist beim
+        Durchzählen der Anhänge sofort klar, welche Datei welche Größe hat.
+      </p>
+      <p>
+        Wenn es mehr als zehn Bilder werden, ist der Anhang der falsche Transportweg. Eine
+        <a href="/bild-in-pdf/">PDF mit allen Bildern</a> ist ein einzelner Anhang, lässt sich
+        seitenweise durchblättern und wird von keinem Postfach als verdächtig eingestuft.
+      </p>
+
+      <h2>Anhang oder direkt im Text?</h2>
+      <p>
+        Für alles, was weiterverarbeitet wird – Bewerbung, Steuerunterlagen, Behördenschreiben – ist
+        der Anhang richtig: Die Datei kommt unverändert an, mit ihrem Namen und ihrer Größe. Für
+        Fotos, die nur angesehen werden sollen, ist das eingebettete Bild bequemer, weil der
+        Empfänger nicht klicken muss. Nachteil: Viele Mailprogramme verkleinern eingebettete Bilder
+        zusätzlich und teils großzügiger, als man möchte. Wer die Kontrolle über die Datei behalten
+        will, nimmt den Anhang.
+      </p>
+
+      <h2>Was nach dem Senden noch passiert</h2>
+      <p>
+        Ein Foto, das mit 500 KB verschickt wurde, wird beim Empfänger nicht besser. Wird die Mail
+        weitergeleitet, bleibt die Datei gleich groß – anders als bei Bildern, die in der Mail
+        eingebettet sind: Die werden bei jeder Weiterleitung neu komprimiert. Ein weiterer Grund,
+        für alles Wichtige den Anhang zu wählen.
+      </p>
+      <p>
+        Und ein letzter Punkt, der oft übersehen wird: Wer beruflich Fotos verschickt, sollte das
+        Original behalten. Die komprimierte Fassung ist für den Versand gedacht, nicht als Archiv.
+        Wiederholtes Komprimieren derselben Datei summiert die Verluste, ohne dass die Datei deutlich
+        kleiner wird.
+      </p>
+
+      <h2>Verwandte Anleitungen</h2>
+      <ul>
+        <li><a href="/bild-auf-500-kb-verkleinern/">Bild auf 500 KB verkleinern</a> – derselbe Weg, wenn nur eine feste Grenze einzuhalten ist.</li>
+        <li><a href="/bild-auf-1-mb-verkleinern/">Bild auf 1 MB verkleinern</a> – wenn der Empfänger das Bild weiterverwenden will.</li>
+        <li><a href="/bild-in-pdf/">Bild in PDF umwandeln</a> – mehrere Fotos als ein einziger Anhang.</li>
+        <li><a href="/bilder-zusammenfuegen/">Bilder zusammenfügen</a> – mehrere Aufnahmen zu einem Bild kombinieren.</li>
+        <li><a href="/bild-komprimieren/">Bild komprimieren</a> – ohne feste Zielgröße, mit Formatauswahl.</li>
+      </ul>
+    </div>
+  </ToolShell>
+
+  <script>
+    import '../scripts/tools/compress';
+  </script>
+</BaseLayout>

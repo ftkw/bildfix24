@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareSchema, type Crumb, type FaqItem } from '../lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Werkzeuge', href: '/werkzeuge/' },
+  { name: 'Bild komprimieren', href: '/bild-komprimieren/' },
+  { name: 'Bilder für Kleinanzeigen verkleinern', href: '/kleinanzeigen-bilder-verkleinern/' }
+];
+
+const steps = [
+  {
+    title: 'Ein Foto auswählen',
+    text: 'Ziehe das erste Bild in das Feld oben. Handyfotos mit 4 bis 8 MB sind normal – genau die machen den Upload bei mehreren Anzeigen zäh.'
+  },
+  {
+    title: 'Zielgröße auf 400 KB stellen',
+    text: 'Vorbelegt sind 400 KB. Das ist der Bereich, in dem Detailaufnahmen – Kratzer, Typenschild, Etikett – noch klar erkennbar sind und acht Bilder zusammen unter 3,5 MB bleiben.'
+  },
+  {
+    title: 'Komprimieren und Schärfe prüfen',
+    text: 'Achte in der Ergebniszeile auf die Auflösung. Bleibt sie über 1400 Pixeln, ist das Foto für die Anzeige gut. Fällt sie darunter, wirkt das Bild im Vollbild weich – dann lieber ein helleres Foto aufnehmen als weiter zu komprimieren.'
+  },
+  {
+    title: 'Für jedes weitere Bild wiederholen',
+    text: 'Der Dateiname enthält die Zielgröße, sodass du beim Hochladen nicht durcheinanderkommst. Acht Fotos einzeln durchlaufen zu lassen dauert etwa eine Minute.'
+  }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Warum sollte ich Bilder vor dem Hochladen verkleinern, wenn die Plattform ohnehin komprimiert?',
+    a: 'Weil die Plattform nach ihren eigenen Regeln rechnet – und zwar auf eine Datei, die schon komprimiert ist. Ein 8-MB-Foto wird dabei zweimal belastet: einmal durch deine Aufnahme, einmal durch die Plattform. Ein Foto, das du vorher auf 400 KB und 1600 Pixel bringst, kommt mit genau einer Kompressionsstufe in die Anzeige und sieht dadurch sichtbar besser aus. Zusätzlich lädt der Upload schneller, was bei acht Bildern und mobiler Verbindung den Unterschied macht.'
+  },
+  {
+    q: 'Welche Bildgröße ist für Anzeigen am besten?',
+    a: '1600 Pixel an der langen Kante, 4:3 oder 3:4 als Format, JPG mit Qualitätsstufe um 80. Das ist groß genug für die Vollbildansicht und klein genug, dass acht Bilder zusammen unter 4 MB bleiben. Quadratische Zuschnitte wirken in der Rasteransicht ordentlicher, schneiden aber bei Möbeln und Fahrzeugen oft das Wesentliche weg.'
+  },
+  {
+    q: 'Werden meine Fotos mit Wasserzeichen versehen?',
+    a: 'Für Anzeigen ist das nicht zu empfehlen: Ein Wasserzeichen über dem Motiv stört die Beurteilung und wirkt misstrauisch. Wenn du deine Bilder gegen Weiterverwendung schützen willst, gibt es andere Wege – etwa eine ungewöhnliche Perspektive oder ein Detail, das nur das Original zeigt. Das Werkzeug bietet eine Wasserzeichen-Funktion, für Verkaufsfotos ist sie aber die falsche Wahl.'
+  },
+  {
+    q: 'Wie viele Fotos sollte eine Anzeige haben?',
+    a: 'Sechs bis zehn. Das erste Foto entscheidet, ob jemand weiterschaut – also das vollständige Objekt bei Tageslicht, sauber und aufgeräumt. Danach Details: Rückseite, Ecken, Typenschild, vorhandene Gebrauchsspuren. Wer Schäden zeigt, bekommt weniger Nachfragen und weniger Verhandlungen. Ein Foto, das einen Mangel versteckt, kostet später mehr Zeit als es beim Hochladen gespart hat.'
+  },
+  {
+    q: 'Hilft Komprimieren gegen unscharfe Fotos?',
+    a: 'Nein. Kompression kann Unschärfe nicht reparieren, sie macht sie höchstens weniger auffällig. Wenn ein Foto verwackelt oder bei schwachem Licht aufgenommen wurde, hilft nur eine neue Aufnahme: Tageslicht am Fenster, Kamera abstützen, auf das Objekt tippen statt zoomen. Ein scharfes 400-KB-Foto wirkt in der Anzeige besser als ein unscharfes mit 3 MB.'
+  },
+  {
+    q: 'Bleiben die Bilder auf meinem Gerät?',
+    a: 'Ja. Die Verarbeitung läuft im Browser, es gibt keinen Upload an einen Server. Das ist besonders relevant, wenn auf den Fotos Dokumente, Kennzeichen oder Wohnungsdetails zu sehen sind, die nicht in fremde Hände gehören.'
+  }
+];
+
+const jsonLd = [
+  softwareSchema({
+    name: 'Bilder für Kleinanzeigen verkleinern',
+    description:
+      'Handyfotos für Anzeigen im Browser auf 400 KB bringen: Zielgröße eintragen, Qualität und Auflösung werden so gewählt, dass Details erkennbar bleiben.',
+    path: '/kleinanzeigen-bilder-verkleinern/'
+  }),
+  howToSchema({
+    name: 'Bilder für Kleinanzeigen verkleinern',
+    description:
+      'Mehrere Handyfotos ohne Upload so verkleinern, dass sie schnell hochladen und in der Anzeige scharf wirken.',
+    path: '/kleinanzeigen-bilder-verkleinern/',
+    steps
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bilder für Kleinanzeigen verkleinern – scharf & klein"
+  description="Handyfotos für Anzeigen auf 400 KB bringen: Zielgröße eintragen, Qualität und Auflösung automatisch angepasst. Im Browser, ohne Upload, Details bleiben scharf."
+  path="/kleinanzeigen-bilder-verkleinern/"
+  jsonLd={jsonLd}
+>
+  <ToolShell
+    h1="Bilder für Kleinanzeigen verkleinern"
+    lead="Acht Handyfotos mit je 6 MB sind ein Upload von 48 MB – und danach komprimiert die Plattform noch einmal. Wer vorher auf 400 KB geht, lädt schneller hoch und bekommt in der Anzeige ein schärferes Bild."
+    toolKey="compress"
+    crumbs={crumbs}
+    faq={faq}
+    steps={steps}
+  >
+    <div slot="tool" class="tool-panel">
+      <div class="dropzone" id="compress-zone">
+        <span class="dropzone__icon"><Icon name="compress" /></span>
+        <span class="dropzone__title">Bild hierher ziehen oder klicken</span>
+        <span class="dropzone__hint">JPG, PNG oder WebP · max. 100 MB</span>
+        <input type="file" id="compress-input" accept="image/png,image/jpeg,image/webp" aria-label="Bilddatei auswählen" />
+      </div>
+
+      <div id="compress-workspace" hidden>
+        <div class="preview">
+          <img id="compress-img" alt="Vorschau des zu komprimierenden Bildes" />
+        </div>
+
+        <div class="controls controls--split">
+          <div class="field field--target" id="compress-target-row">
+            <label for="compress-target">Zielgröße <span class="field__value">pro Foto</span></label>
+            <div class="row">
+              <input
+                type="number"
+                id="compress-target"
+                inputmode="numeric"
+                min="1"
+                step="50"
+                value="400"
+                placeholder="z. B. 400"
+                aria-describedby="compress-target-hint"
+              />
+              <div class="segmented" id="compress-target-unit" role="group" aria-label="Einheit der Zielgröße">
+                <button type="button" data-unit="1024" aria-pressed="true">KB</button>
+                <button type="button" data-unit="1048576" aria-pressed="false">MB</button>
+              </div>
+            </div>
+            <p class="small muted" id="compress-target-hint">400 KB lassen Detailaufnahmen scharf und halten den Upload klein.</p>
+          </div>
+
+          <div class="field" id="compress-quality-row">
+            <label for="compress-quality">Qualität <span class="field__value" id="compress-quality-value">80 %</span></label>
+            <input type="range" id="compress-quality" min="10" max="100" step="1" value="80" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="field field--format">
+            <span class="field__label">Ausgabeformat</span>
+            <div class="segmented" id="compress-format" role="group" aria-label="Ausgabeformat">
+              <button type="button" data-format="image/jpeg" aria-pressed="true">JPG</button>
+              <button type="button" data-format="image/png" aria-pressed="false">PNG</button>
+              <button type="button" data-format="image/webp" aria-pressed="false">WebP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3" id="compress-actions">
+          <button class="btn btn--primary" id="compress-apply" type="button">Für die Anzeige verkleinern</button>
+          <a class="btn btn--download" id="compress-download" download hidden><Icon name="download" />Herunterladen</a>
+          <button class="btn btn--ghost" id="compress-reset" type="button">Anderes Bild</button>
+        </div>
+
+        <div class="result__stats mt-3" id="compress-stats" hidden></div>
+        <div class="notice mt-2" id="compress-notice" hidden role="status"></div>
+      </div>
+    </div>
+
+    <div class="prose mt-4">
+      <h2>Doppelt komprimiert ist halb so gut</h2>
+      <p>
+        Wer ein Foto direkt aus der Handykamera hochlädt, gibt die Kontrolle ab: Die Plattform rechnet
+        es auf ihre Zielgröße herunter, und zwar nach ihren Regeln – meist mit einer festen
+        Qualitätsstufe, unabhängig davon, ob das Motiv eine Landschaft oder ein Typenschild mit
+        kleiner Schrift ist. Das Ergebnis ist oft schlechter als nötig: matschige Flächen dort, wo
+        Details wichtig wären.
+      </p>
+      <p>
+        Der Umweg über eine vorher kontrollierte Datei ist deshalb kein Umweg. Ein Foto mit 1600
+        Pixeln und 400 KB kommt mit genau einer Kompressionsstufe in die Anzeige. Gleichzeitig
+        schrumpft der Upload: Acht Bilder statt 48 MB nur noch etwa 3 MB – das ist bei mobilen
+        Verbindungen der Unterschied zwischen einer halben Minute und mehreren Minuten.
+      </p>
+
+      <h2>Welche Maße für Anzeigen sinnvoll sind</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Bildtyp</th>
+              <th>Lange Kante</th>
+              <th>Zielgröße</th>
+              <th>Hinweis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Titelbild, Gesamtansicht</td>
+              <td>1600 px</td>
+              <td>350–500 KB</td>
+              <td>entscheidet, ob jemand weiterschaut</td>
+            </tr>
+            <tr>
+              <td>Detailaufnahme (Kratzer, Ecke)</td>
+              <td>1400–1600 px</td>
+              <td>300–450 KB</td>
+              <td>nicht unter 1400 px – sonst ist der Mangel nicht zu erkennen</td>
+            </tr>
+            <tr>
+              <td>Typenschild, Etikett, Seriennummer</td>
+              <td>1400 px</td>
+              <td>250–400 KB</td>
+              <td>geradeaus fotografieren, damit Schrift nicht schräg läuft</td>
+            </tr>
+            <tr>
+              <td>Zusatzbild (Zubehör, Verpackung)</td>
+              <td>1200 px</td>
+              <td>200–300 KB</td>
+              <td>reicht für den Kontext</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">
+        Alle Werte gelten für JPG. Screenshots oder Scans von Kaufbelegen als PNG — dort bleibt
+        Schrift schärfer, dafür werden die Dateien größer.
+      </p>
+
+      <h2>Fotos, die den Verkauf beschleunigen</h2>
+      <p>
+        Die Bildqualität entscheidet bei Anzeigen mehr als der Text. Drei Dinge zählen: Tageslicht
+        statt Zimmerlampe, ein aufgeräumter Hintergrund und eine Perspektive, die das Objekt
+        vollständig zeigt. Ein Foto vor der Wand mit Tageslicht von der Seite sieht besser aus als
+        jedes noch so sorgfältig komprimierte Bild bei Gelblicht.
+      </p>
+      <p>
+        Konkret: Das erste Bild zeigt das ganze Objekt, gerade von vorn, nichts abgeschnitten. Danach
+        Rückseite, Seiten, Unterseite. Gebrauchsspuren gehören ausdrücklich dazu – ein Kratzer, der
+        auf dem Foto sichtbar ist, führt zu einer ehrlichen Erwartung und weniger Rückfragen. Wer
+        Schäden versteckt, verhandelt später über den Preis statt über den Zustand.
+      </p>
+      <p>
+        Für Objekte, die schwer in ein Format passen – Sofa, Fahrrad, Regal – ist ein Zuschnitt auf
+        ein einheitliches Verhältnis sinnvoll, damit die Anzeige im Raster ruhig wirkt. Dafür gibt es
+        <a href="/bild-zuschneiden/">Bild zuschneiden</a> mit festen Seitenverhältnissen. Wichtig:
+        erst zuschneiden, dann komprimieren – nicht umgekehrt, sonst wird zweimal gerechnet.
+      </p>
+
+      <h2>Was bei Anzeigen nichts bringt</h2>
+      <p>
+        Wasserzeichen. Sie stören die Beurteilung des Objekts, wirken misstrauisch und ändern nichts
+        daran, dass ein Bild weiterverwendet werden kann. Wer seine Fotos schützen will, erreicht mit
+        einer ungewöhnlichen Perspektive oder einem Detail mehr, das nur das Original zeigt.
+      </p>
+      <p>
+        Ebenfalls wenig hilfreich: nachträgliches Aufhellen stark unterbelichteter Fotos. Kompression
+        kann fehlendes Licht nicht ersetzen; ein neu aufgenommenes Foto bei Tageslicht ist immer die
+        bessere Investition als zehn Minuten Bildbearbeitung an einem zu dunklen Bild.
+      </p>
+
+      <h2>Verwandte Anleitungen</h2>
+      <ul>
+        <li><a href="/bild-auf-500-kb-verkleinern/">Bild auf 500 KB verkleinern</a> – derselbe Weg, wenn eine Plattform 500 KB vorgibt.</li>
+        <li><a href="/bild-zuschneiden/">Bild zuschneiden</a> – einheitliche Formate für ein ruhiges Anzeigenraster.</li>
+        <li><a href="/produktbild-komprimieren/">Produktbild komprimieren</a> – für Shop und Marktplatz mit anderen Anforderungen.</li>
+        <li><a href="/bildgroesse-aendern/">Bildgröße ändern</a> – exakte Pixelmaße einstellen, bevor du komprimierst.</li>
+        <li><a href="/bild-komprimieren/">Bild komprimieren</a> – ohne feste Zielgröße, mit Formatauswahl.</li>
+      </ul>
+    </div>
+  </ToolShell>
+
+  <script>
+    import '../scripts/tools/compress';
+  </script>
+</BaseLayout>

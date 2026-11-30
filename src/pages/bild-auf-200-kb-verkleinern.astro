@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import ToolShell from '../components/ToolShell.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareSchema, type Crumb, type FaqItem } from '../lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Werkzeuge', href: '/werkzeuge/' },
+  { name: 'Bild komprimieren', href: '/bild-komprimieren/' },
+  { name: 'Bild auf 200 KB verkleinern', href: '/bild-auf-200-kb-verkleinern/' }
+];
+
+const steps = [
+  {
+    title: 'Bild auswählen',
+    text: 'Datei in das Feld oben ziehen. Die Verarbeitung läuft im Browser – bei Ausweisen, Zeugnissen und Verträgen bleibt die Datei damit auf deinem Gerät.'
+  },
+  {
+    title: 'Zielgröße 200 KB steht schon da',
+    text: 'Die Grenze ist vorbelegt. Wenn dein Portal 190 KB oder 250 KB verlangt, trage den tatsächlichen Wert ein – das Werkzeug rechnet auf genau diese Zahl.'
+  },
+  {
+    title: 'Komprimieren',
+    text: 'Ein Klick genügt. Das Werkzeug senkt zuerst die Qualitätsstufe und reduziert erst dann die Auflösung, wenn es anders nicht unter 200 KB kommt. Beides steht anschließend in der Meldung.'
+  },
+  {
+    title: 'Prüfen und herunterladen',
+    text: 'Kontrolliere die Dateigröße in der Ergebniszeile und lade herunter. Bei Dokumenten lohnt ein Blick auf die Lesbarkeit: Vertragsnummern und kleine Schrift müssen noch erkennbar sein.'
+  }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Wie groß darf ein Bild bei 200 KB noch sein?',
+    a: 'Bei einem Foto sind 1200 bis 1400 Pixel Kantenlänge realistisch, bei Qualitätsstufe 78 bis 85. Ein Porträt vor ruhigem Hintergrund schafft auch 1600 Pixel. Ein Textscan mit viel Schrift braucht mehr Daten pro Pixel und landet eher bei 1000 Pixel – dort ist die Lesbarkeit die Grenze, nicht die Zahl.'
+  },
+  {
+    q: 'Warum wird mein Bewerbungsfoto bei 200 KB unscharf?',
+    a: 'Meistens, weil die Auflösung zu hoch geblieben ist. Wird ein 4000-Pixel-Foto auf 200 KB gepresst, ohne die Pixelzahl zu senken, muss der Kompressor sehr grob rechnen – das sieht man als Blockbildung im Gesicht. Der bessere Weg: erst auf etwa 1200 Pixel Kantenlänge gehen, dann mit Qualitätsstufe 80 arbeiten. Das Ergebnis ist bei gleicher Dateigröße deutlich klarer.'
+  },
+  {
+    q: 'Reichen 200 KB für einen Ausweis-Scan?',
+    a: 'Für die Online-Einreichung bei Versicherungen, Banken und Behörden in der Regel ja, solange die Datei gut ausgeleuchtet und gerade ausgerichtet ist. Kritisch wird es bei Sicherheitsmerkmalen: Hologramme, feine Guillochen und Mikroschrift brechen bei starker Kompression früh weg. Wenn ein Prüfmerkmal erkennbar bleiben muss, ist ein Graustufen-Scan oft die bessere Wahl als weiteres Herunterdrehen der Qualitätsstufe.'
+  },
+  {
+    q: 'PNG oder JPG bei 200 KB?',
+    a: 'Für Fotos JPG. PNG ist verlustfrei und braucht für dasselbe Foto das Drei- bis Zehnfache an Bytes – auf 200 KB gebracht bleibt davon so wenig Fläche übrig, dass das Bild unbrauchbar wird. Anders bei Screenshots, Grafiken und Dokumenten mit großer weißer Fläche: Dort ist PNG bei 200 KB oft schärfer als JPG, weil Schrift als harte Kante erhalten bleibt.'
+  },
+  {
+    q: 'Was mache ich, wenn 200 KB nicht erreichbar sind?',
+    a: 'Dann ist das Ausgangsbild zu groß oder zu detailreich. Zwei Wege: das Bild vorher zuschneiden, sodass nur der relevante Ausschnitt übrig bleibt, oder in Graustufen umwandeln – bei Dokumenten spart das rund zwei Drittel der Daten. Erst danach erneut auf 200 KB rechnen. Das Werkzeug meldet ausdrücklich, wenn die Grenze nicht erreichbar war, statt eine zu große Datei als Erfolg auszugeben.'
+  },
+  {
+    q: 'Werden meine Dokumente hochgeladen?',
+    a: 'Nein. Es gibt keinen Server, der Dateien empfängt – die Kompression läuft über die Zeichenfläche des Browsers. Das ist der Grund, warum das Werkzeug auch für Ausweiskopien, Zeugnisse und Verträge geeignet ist: Es existiert keine Kopie außerhalb deines Geräts.'
+  }
+];
+
+const jsonLd = [
+  softwareSchema({
+    name: 'Bild auf 200 KB verkleinern',
+    description:
+      'Bilder und Scans im Browser unter 200 KB bringen: Zielgröße eintragen, Qualität und Auflösung werden automatisch angepasst, Ergebnis mit Größenanzeige.',
+    path: '/bild-auf-200-kb-verkleinern/'
+  }),
+  howToSchema({
+    name: 'Bild auf 200 KB verkleinern',
+    description:
+      'Eine Bilddatei ohne Upload auf höchstens 200 KB bringen – über automatisch gewählte Qualitätsstufe und reduzierte Auflösung, mit Prüfung der Lesbarkeit.',
+    path: '/bild-auf-200-kb-verkleinern/',
+    steps
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bild auf 200 KB verkleinern – ohne Upload"
+  description="Bild oder Scan auf unter 200 KB bringen: Zielgröße eintragen, Qualität und Auflösung werden automatisch angepasst. Im Browser, ohne Upload, mit Größenanzeige."
+  path="/bild-auf-200-kb-verkleinern/"
+  jsonLd={jsonLd}
+>
+  <ToolShell
+    h1="Bild auf 200 KB verkleinern"
+    lead="200 KB ist die Grenze, an der die Auflösung ins Spiel kommt: Qualität allein reicht hier meist nicht mehr. Trage die Grenze ein – das Werkzeug sucht die beste Kombination aus Qualitätsstufe und Pixelzahl, die noch darunter passt."
+    toolKey="compress"
+    crumbs={crumbs}
+    faq={faq}
+    steps={steps}
+  >
+    <div slot="tool" class="tool-panel">
+      <div class="dropzone" id="compress-zone">
+        <span class="dropzone__icon"><Icon name="compress" /></span>
+        <span class="dropzone__title">Bild hierher ziehen oder klicken</span>
+        <span class="dropzone__hint">JPG, PNG oder WebP · max. 100 MB</span>
+        <input type="file" id="compress-input" accept="image/png,image/jpeg,image/webp" aria-label="Bilddatei auswählen" />
+      </div>
+
+      <div id="compress-workspace" hidden>
+        <div class="preview">
+          <img id="compress-img" alt="Vorschau des zu komprimierenden Bildes" />
+        </div>
+
+        <div class="controls controls--split">
+          <div class="field field--target" id="compress-target-row">
+            <label for="compress-target">Zielgröße <span class="field__value">Grenze des Portals</span></label>
+            <div class="row">
+              <input
+                type="number"
+                id="compress-target"
+                inputmode="numeric"
+                min="1"
+                step="10"
+                value="200"
+                placeholder="z. B. 200"
+                aria-describedby="compress-target-hint"
+              />
+              <div class="segmented" id="compress-target-unit" role="group" aria-label="Einheit der Zielgröße">
+                <button type="button" data-unit="1024" aria-pressed="true">KB</button>
+                <button type="button" data-unit="1048576" aria-pressed="false">MB</button>
+              </div>
+            </div>
+            <p class="small muted" id="compress-target-hint">Vorbelegt mit 200 KB – bei anderer Vorgabe einfach überschreiben.</p>
+          </div>
+
+          <div class="field" id="compress-quality-row">
+            <label for="compress-quality">Qualität <span class="field__value" id="compress-quality-value">80 %</span></label>
+            <input type="range" id="compress-quality" min="10" max="100" step="1" value="80" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="field field--format">
+            <span class="field__label">Ausgabeformat</span>
+            <div class="segmented" id="compress-format" role="group" aria-label="Ausgabeformat">
+              <button type="button" data-format="image/jpeg" aria-pressed="true">JPG</button>
+              <button type="button" data-format="image/png" aria-pressed="false">PNG</button>
+              <button type="button" data-format="image/webp" aria-pressed="false">WebP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3" id="compress-actions">
+          <button class="btn btn--primary" id="compress-apply" type="button">Auf 200 KB bringen</button>
+          <a class="btn btn--download" id="compress-download" download hidden><Icon name="download" />Herunterladen</a>
+          <button class="btn btn--ghost" id="compress-reset" type="button">Anderes Bild</button>
+        </div>
+
+        <div class="result__stats mt-3" id="compress-stats" hidden></div>
+        <div class="notice mt-2" id="compress-notice" hidden role="status"></div>
+      </div>
+    </div>
+
+    <div class="prose mt-4">
+      <h2>Was bei 200 KB anders ist als bei 1 MB</h2>
+      <p>
+        Bei 1 MB lässt sich fast alles über die Qualitätsstufe lösen: Das Budget reicht für ein
+        3000 Pixel breites Foto mit Qualitätsstufe 75. Bei 200 KB ist dieses Budget auf ein Fünftel
+        geschrumpft, und der Spielraum verschwindet: Ein 4000 Pixel breites Foto lässt sich nicht
+        mehr sinnvoll auf 200 KB bringen, egal wie die Qualitätsstufe steht – pro Pixel bleiben dann
+        nur Bruchteile eines Bytes, und der Kompressor beginnt, 8 × 8-Blöcke zu mitteln.
+      </p>
+      <p>
+        Deshalb arbeitet das Werkzeug in diesem Modus in zwei Stufen: erst die Qualitätsstufe so weit
+        senken, wie es nötig ist, dann die Auflösung proportional reduzieren, bis es passt. In der
+        Ergebniszeile steht beides – so siehst du sofort, ob du mit 1200 Pixeln bei 82 Prozent
+        gelandet bist oder mit 900 Pixeln bei 45 Prozent. Der erste Fall ist brauchbar, der zweite
+        ein Hinweis, dass das Ausgangsbild zu groß war.
+      </p>
+
+      <h2>Wo 200 KB herkommen</h2>
+      <p>
+        Diese Grenze taucht fast immer dort auf, wo viele Dateien dauerhaft gespeichert werden:
+        Bewerbungsportale, Versicherungen, Vereinsverwaltungen, Jobbörsen, Online-Anträge von
+        Behörden. Sie ist kein technisches Limit, sondern eine Speicher- und Datenschutzentscheidung
+        der Anbieter – und wird deshalb selten angehoben. Wer häufiger einreicht, sollte die
+        Zielgröße einmal ausprobieren und den Workflow dann beibehalten.
+      </p>
+
+      <h2>Wie viel Bild in 200 KB passt</h2>
+      <p>
+        Erfahrungswerte für JPG. Die tatsächliche Größe schwankt je nach Motiv um bis zu 50 Prozent:
+        Laub, Stoff und feine Muster brauchen mehr Daten als ein Gesicht vor ruhiger Wand.
+      </p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Motiv</th>
+              <th>Sinnvolle Kantenlänge</th>
+              <th>Qualitätsstufe</th>
+              <th>Typischer Einsatz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Porträt, ruhiger Hintergrund</td>
+              <td>1200–1600 px</td>
+              <td>80–85 %</td>
+              <td>Bewerbungsfoto, Profilbild</td>
+            </tr>
+            <tr>
+              <td>Person in Umgebung</td>
+              <td>1100–1400 px</td>
+              <td>75–82 %</td>
+              <td>Lebenslauf, Vereinsmeldung</td>
+            </tr>
+            <tr>
+              <td>Textscan, weißes Papier</td>
+              <td>1000–1300 px</td>
+              <td>70–80 %</td>
+              <td>Zeugnis, Rechnung, Antrag</td>
+            </tr>
+            <tr>
+              <td>Landschaft, viele Details</td>
+              <td>900–1200 px</td>
+              <td>65–75 %</td>
+              <td>Reisebericht, Blogbeitrag</td>
+            </tr>
+            <tr>
+              <td>Screenshot mit Schrift</td>
+              <td>800–1100 px</td>
+              <td>– (PNG)</td>
+              <td>Fehlermeldung, Formular</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Lesbarkeit vor Dateigröße</h2>
+      <p>
+        Bei Dokumenten ist die entscheidende Frage nicht, ob 200 KB erreicht sind, sondern ob die
+        Angaben noch lesbar sind. Prüfe vor dem Upload zwei Dinge: die kleinste Schrift im Dokument
+        (bei Zeugnissen die Note, bei Rechnungen der Betrag) und die Ränder, an denen gescannt wurde.
+        Wenn Zeichen zu Brei werden, hilft kein weiteres Herunterdrehen der Qualitätsstufe – dann ist
+        die Auflösung zu niedrig oder der Scan war schon unscharf.
+      </p>
+      <p>
+        Ein wirksamerer Schritt bei Textdokumenten ist
+        <a href="/bild-in-graustufen/">Graustufen</a>: Ein Farbscan braucht rund dreimal so viele
+        Daten wie derselbe Scan ohne Farbe. Bei einem schwarzen Text auf weißem Papier verliert man
+        nichts, was für die Prüfung relevant wäre – und hat danach deutlich mehr Budget für
+        Auflösung.
+      </p>
+
+      <h2>Wenn 200 KB nicht erreichbar sind</h2>
+      <p>
+        Das Werkzeug meldet das ausdrücklich, statt eine zu große Datei als Erfolg auszugeben. In dem
+        Fall gibt es drei realistische Auswege: das Bild auf den relevanten Ausschnitt
+        <a href="/bild-zuschneiden/">zuschneiden</a>, vorher in Graustufen umwandeln, oder das
+        Ausgangsbild durch eine Aufnahme mit weniger Megapixeln ersetzen. Was nicht funktioniert:
+        mehrfach hintereinander komprimieren – jeder Durchlauf verliert weitere Information, und die
+        Datei wird dabei nicht wesentlich kleiner.
+      </p>
+
+      <h2>Verwandte Anleitungen</h2>
+      <ul>
+        <li><a href="/bild-auf-100-kb-verkleinern/">Bild auf 100 KB verkleinern</a> – die nächste Stufe, dort entscheidet fast nur noch die Auflösung.</li>
+        <li><a href="/bild-auf-1-mb-verkleinern/">Bild auf 1 MB verkleinern</a> – wenn die Grenze großzügiger ist und Qualität wichtiger wird.</li>
+        <li><a href="/bewerbungsfoto-zuschneiden/">Bewerbungsfoto zuschneiden</a> – erst Format und Ausschnitt, dann die Dateigröße.</li>
+        <li><a href="/bild-in-graustufen/">Bild in Graustufen umwandeln</a> – bei Dokumenten oft wirksamer als stärkere Kompression.</li>
+        <li><a href="/bild-komprimieren/">Bild komprimieren</a> – das Werkzeug ohne feste Zielgröße, mit Formatauswahl.</li>
+      </ul>
+    </div>
+  </ToolShell>
+
+  <script>
+    import '../scripts/tools/compress';
+  </script>
+</BaseLayout>
