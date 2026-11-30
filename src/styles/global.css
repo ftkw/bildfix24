@@ -1634,6 +1634,29 @@ input[type="range"] {
   align-items: center;
 }
 
+/*
+ * Zielgröße: Zahl und Einheit gehören zusammen. Ohne diese Regeln würde das
+ * Zahlenfeld mit width:100% die Zeile füllen und die KB/MB-Schalter in die
+ * nächste Zeile drücken – auf dem Desktop sah das nach einem Layoutfehler aus.
+ */
+.field--target .row {
+  flex-wrap: nowrap;
+}
+
+.field--target input[type="number"] {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 5rem;
+  max-width: 8rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Formatwahl braucht keine volle Zeilenbreite. */
+.field--format {
+  max-width: 24rem;
+}
+
 .mt-0 { margin-top: 0; }
 .mt-1 { margin-top: 0.5rem; }
 .mt-2 { margin-top: 1rem; }

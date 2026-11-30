@@ -32,6 +32,21 @@ const actionRow = must<HTMLElement>('#compress-actions');
 const stats = $('#compress-stats');
 const notice = $('#compress-notice');
 const qualityRow = $('#compress-quality-row');
+/**
+ * Zielgröße ist optional. Nur Seiten, die das Feld `#compress-target` einbinden
+ * (die KB-/MB-Anleitungen), bekommen den Modus „automatisch unter die Grenze“.
+ * Ohne das Feld verhält sich alles exakt wie vorher.
+ */
+const targetInput = $<HTMLInputElement>('#compress-target');
+const targetUnitBar = $('#compress-target-unit');
+const targetHint = $('#compress-target-hint');
+let targetUnit = 1024;
+// Die Vorauswahl steht im HTML (MB). Ohne dieses Auslesen würde die erste
+// Eingabe gegen die falsche Einheit gerechnet – 1 MB wäre dann 1 KB.
+if (targetUnitBar) {
+  const active = targetUnitBar.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+  if (active?.dataset.unit) targetUnit = Number(active.dataset.unit) || 1024;
+}
 
 const progress = createProgress(actionRow, {
   label: 'Bild wird komprimiert …',
@@ -50,16 +65,135 @@ let busy = false;
  */
 let queued = false;
 
-async function encode(): Promise<Blob> {
+async function encodeScaled(scale: number, q: number): Promise<Blob> {
   if (!image) throw new Error('Kein Bild geladen.');
-  const canvas = canvasOf(image.width, image.height);
+  const width = Math.max(1, Math.round(image.width * scale));
+  const height = Math.max(1, Math.round(image.height * scale));
+  const canvas = canvasOf(width, height);
   const ctx = context2d(canvas);
   if (format === 'image/jpeg') {
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, width, height);
   }
-  ctx.drawImage(image.bitmap, 0, 0);
-  return toBlob(canvas, format, format === 'image/png' ? undefined : quality);
+  ctx.drawImage(image.bitmap, 0, 0, width, height);
+  return toBlob(canvas, format, format === 'image/png' ? undefined : q);
+}
+
+async function encode(): Promise<Blob> {
+  return encodeScaled(1, quality);
+}
+
+/** Zielgröße in Bytes – oder null, wenn keine sinnvolle Zahl eingetragen ist. */
+function targetBytes(): number | null {
+  if (!targetInput) return null;
+  const value = Number(targetInput.value);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return Math.round(value * targetUnit);
+}
+
+const MIN_QUALITY = 0.28;
+const MIN_SCALE = 0.12;
+
+interface FitResult {
+  blob: Blob;
+  quality: number;
+  scale: number;
+  /** Die Ausgangsdatei lag schon unter der Grenze und wurde nicht neu gerechnet. */
+  untouched: boolean;
+}
+
+/**
+ * Sucht die größtmögliche Qualität, die noch unter `limit` bleibt.
+ *
+ * Reihenfolge ist bewusst: erst Qualität senken, erst wenn selbst die Untergrenze
+ * nicht reicht, die Pixelzahl reduzieren. Ein Bild mit 1000 Pixeln und 60 Prozent
+ * sieht besser aus als eines mit 4000 Pixeln und 15 Prozent – bei gleicher Dateigröße.
+ */
+async function fitToTarget(limit: number): Promise<FitResult> {
+  if (!image) throw new Error('Kein Bild geladen.');
+  const lossy = format !== 'image/png';
+
+  if (image.bytes <= limit) {
+    return { blob: await encode(), quality, scale: 1, untouched: true };
+  }
+
+  if (lossy) {
+    const top = await encodeScaled(1, 0.95);
+    if (top.size <= limit) return { blob: top, quality: 0.95, scale: 1, untouched: false };
+  }
+
+  let scale = 1;
+  for (let round = 0; round < 5; round += 1) {
+    if (lossy) {
+      const floor = await encodeScaled(scale, MIN_QUALITY);
+      if (floor.size <= limit) {
+        let low = MIN_QUALITY;
+        let high = 0.95;
+        let best = floor;
+        let bestQuality = MIN_QUALITY;
+        for (let i = 0; i < 6; i += 1) {
+          const mid = (low + high) / 2;
+          const blob = await encodeScaled(scale, mid);
+          if (blob.size <= limit) {
+            best = blob;
+            bestQuality = mid;
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        return { blob: best, quality: bestQuality, scale, untouched: false };
+      }
+      if (scale <= MIN_SCALE) {
+        return { blob: floor, quality: MIN_QUALITY, scale, untouched: false };
+      }
+      const ratio = Math.sqrt(limit / floor.size) * 0.97;
+      if (!Number.isFinite(ratio) || ratio >= 0.98) {
+        return { blob: floor, quality: MIN_QUALITY, scale, untouched: false };
+      }
+      scale = Math.max(MIN_SCALE, scale * ratio);
+      continue;
+    }
+
+    // PNG ist verlustfrei: dort hilft nur weniger Fläche.
+    const blob = await encodeScaled(scale, quality);
+    if (blob.size <= limit || scale <= MIN_SCALE) {
+      return { blob, quality, scale, untouched: false };
+    }
+    const ratio = Math.sqrt(limit / blob.size) * 0.97;
+    if (!Number.isFinite(ratio) || ratio >= 0.98) {
+      return { blob, quality, scale, untouched: false };
+    }
+    scale = Math.max(MIN_SCALE, scale * ratio);
+  }
+
+  return { blob: await encodeScaled(scale, MIN_QUALITY), quality: MIN_QUALITY, scale, untouched: false };
+}
+
+function describeFit(fit: FitResult, limit: number): string {
+  const size = formatBytes(fit.blob.size);
+  if (fit.untouched) {
+    return `Die Datei ist mit ${size} bereits kleiner als die Zielgröße ${formatBytes(limit)} – sie wurde nicht neu gerechnet.`;
+  }
+  if (fit.blob.size > limit) {
+    return `Die Zielgröße ${formatBytes(limit)} war nicht erreichbar – kleinster Wert: ${size}. Nimm ein kleineres Ausgangsbild oder eine geringere Auflösung.`;
+  }
+  const parts = [`Ergebnis: ${size}`];
+  if (format !== 'image/png') parts.push(`Qualität ${Math.round(fit.quality * 100)} %`);
+  if (image && fit.scale < 0.995) {
+    const w = Math.round(image.width * fit.scale);
+    const h = Math.round(image.height * fit.scale);
+    parts.push(`Auflösung auf ${w} × ${h} Pixel verkleinert`);
+  }
+  return `${parts.join(' · ')}. Du kannst das Bild jetzt herunterladen.`;
+}
+
+function syncTargetHint(): void {
+  if (!targetHint) return;
+  const limit = targetBytes();
+  targetHint.textContent = limit
+    ? `Das Werkzeug senkt Qualität und – falls nötig – die Auflösung so weit, dass die Datei unter ${formatBytes(limit)} bleibt.`
+    : 'Ohne Eintrag arbeitet das Werkzeug mit der Qualitätsstufe oben.';
 }
 
 function updateStats(blob: Blob): void {
@@ -101,6 +235,15 @@ function drain(): void {
   void process();
 }
 
+/** Dateinamenszusatz, damit mehrere Zielgrößen nebeneinander liegen können. */
+function targetSuffix(limit: number): string {
+  if (targetUnit === 1048576) {
+    const value = Number(targetInput?.value ?? 0);
+    return `-${String(value).replace('.', '-')}mb`;
+  }
+  return `-${Math.round(limit / 1024)}kb`;
+}
+
 /** Erzeugt das Ergebnis, ohne es automatisch zu speichern. */
 async function process(): Promise<void> {
   if (!image) return;
@@ -110,15 +253,23 @@ async function process(): Promise<void> {
   }
   busy = true;
   applyBtn.disabled = true;
+  const limit = targetBytes();
   try {
-    const blob = await withProgress(progress, () => encode(), { minDuration: 720 });
-    updateStats(blob);
-    attachDownload(downloadLink, blob, `${baseName(image.name)}-komprimiert.${extFor(format)}`);
-    showNotice(
-      notice,
-      `Ergebnis bereit – ${formatBytes(blob.size)} (${extFor(format).toUpperCase()}). Du kannst das Bild jetzt herunterladen.`,
-      'ok'
-    );
+    if (limit) {
+      const fit = await withProgress(progress, () => fitToTarget(limit), { minDuration: 720 });
+      updateStats(fit.blob);
+      attachDownload(downloadLink, fit.blob, `${baseName(image.name)}${targetSuffix(limit)}.${extFor(format)}`);
+      showNotice(notice, describeFit(fit, limit), fit.blob.size <= limit ? 'ok' : 'error');
+    } else {
+      const blob = await withProgress(progress, () => encode(), { minDuration: 720 });
+      updateStats(blob);
+      attachDownload(downloadLink, blob, `${baseName(image.name)}-komprimiert.${extFor(format)}`);
+      showNotice(
+        notice,
+        `Ergebnis bereit – ${formatBytes(blob.size)} (${extFor(format).toUpperCase()}). Du kannst das Bild jetzt herunterladen.`,
+        'ok'
+      );
+    }
   } catch (error) {
     showNotice(notice, (error as Error).message, 'error');
   } finally {
@@ -190,6 +341,22 @@ applyBtn.addEventListener('click', () => {
   void process();
 });
 
+targetInput?.addEventListener('input', () => {
+  syncTargetHint();
+  invalidate();
+});
+
+targetUnitBar?.addEventListener('click', event => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
+  if (!button?.dataset.unit) return;
+  targetUnit = Number(button.dataset.unit);
+  targetUnitBar.querySelectorAll<HTMLButtonElement>('button').forEach(item => {
+    item.setAttribute('aria-pressed', item.dataset.unit === button.dataset.unit ? 'true' : 'false');
+  });
+  syncTargetHint();
+  invalidate();
+});
+
 resetBtn.addEventListener('click', () => {
   image = null;
   img.removeAttribute('src');
@@ -204,3 +371,4 @@ resetBtn.addEventListener('click', () => {
 
 syncQualityRow();
 syncFormatButtons();
+syncTargetHint();

@@ -88,11 +88,33 @@ const jsonLd = [
         </div>
 
         <div class="controls controls--split">
+          <div class="field field--target" id="compress-target-row">
+            <label for="compress-target">Zielgröße <span class="field__value">optional</span></label>
+            <div class="row">
+              <input
+                type="number"
+                id="compress-target"
+                inputmode="numeric"
+                min="1"
+                step="50"
+                placeholder="z. B. 500"
+                aria-describedby="compress-target-hint"
+              />
+              <div class="segmented" id="compress-target-unit" role="group" aria-label="Einheit der Zielgröße">
+                <button type="button" data-unit="1024" aria-pressed="true">KB</button>
+                <button type="button" data-unit="1048576" aria-pressed="false">MB</button>
+              </div>
+            </div>
+            <p class="small muted" id="compress-target-hint">Leer lassen, um nur mit der Qualitätsstufe zu arbeiten.</p>
+          </div>
+        </div>
+
+        <div class="controls controls--split">
           <div class="field" id="compress-quality-row">
             <label for="compress-quality">Qualität <span class="field__value" id="compress-quality-value">80 %</span></label>
             <input type="range" id="compress-quality" min="10" max="100" step="1" value="80" />
           </div>
-          <div class="field">
+          <div class="field field--format">
             <span class="field__label">Ausgabeformat</span>
             <div class="segmented" id="compress-format" role="group" aria-label="Ausgabeformat">
               <button type="button" data-format="image/jpeg" aria-pressed="true">JPG</button>
@@ -215,12 +237,28 @@ const jsonLd = [
       <h2>Anleitungen für feste Zielgrößen</h2>
       <ul>
         <li>
+          <a href="/bild-auf-1-mb-verkleinern/">Bild auf 1 MB verkleinern</a> – die häufigste
+          Obergrenze in Formularen und Shop-Backends, meist ohne Auflösungsverlust erreichbar.
+        </li>
+        <li>
           <a href="/bild-auf-500-kb-verkleinern/">Bild auf 500 KB verkleinern</a> – für
           Bewerbungsportale, Behördenformulare und Mail-Anhänge, mit Tabelle für weitere Zielgrößen.
         </li>
         <li>
+          <a href="/bild-auf-200-kb-verkleinern/">Bild auf 200 KB verkleinern</a> – für Portale mit
+          enger Vorgabe; hier entscheidet die Auflösung, nicht mehr die Qualitätsstufe.
+        </li>
+        <li>
           <a href="/bild-auf-100-kb-verkleinern/">Bild auf 100 KB verkleinern</a> – die enge Grenze,
           bei der zusätzlich die Auflösung mit muss, mit Pixelbudget je Zielgröße.
+        </li>
+        <li>
+          <a href="/bild-fuer-e-mail-verkleinern/">Bild für E-Mail verkleinern</a> – wie viele Fotos
+          in einen Anhang passen und warum die Summe zählt, nicht das einzelne Bild.
+        </li>
+        <li>
+          <a href="/kleinanzeigen-bilder-verkleinern/">Bilder für Kleinanzeigen verkleinern</a> –
+          Handyfotos für Anzeigen, mit Werten für Titel- und Detailaufnahmen.
         </li>
         <li>
           <a href="/whatsapp-bild-komprimieren/">WhatsApp-Bild komprimieren</a> – welche drei
