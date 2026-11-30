@@ -20,7 +20,7 @@ const EXE =
   '/Library/Caches/ms-playwright/chromium-1247/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 
 const OUT = process.argv[2] ?? path.resolve(process.cwd(), '../docs/pinterest');
-const URL_BASE = 'bildfix24.pages.dev';
+const URL_BASE = 'bildfix24.de';
 const STAND = 'Stand: November 2026';
 
 /** @typedef {{ k?: string, v: string, n?: string }} Row */
