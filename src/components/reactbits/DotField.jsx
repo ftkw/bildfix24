@@ -11,6 +11,7 @@ import './DotField.css';
 
 const PIXEL_BUDGET = 9e6;
 const MAX_DOTS = 120000;
+const MOBILE_MAX_DOTS = 24000;
 const PATTERNS = { grid: 0, hex: 1, spiral: 2, scatter: 3 };
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
@@ -415,7 +416,10 @@ const DotField = ({
       const reach = lensReach(s.lensRadius, strengthOf(s, s.holdToZoom ? 1 : 0), s.twist * (s.holdToZoom ? 1.6 : 1));
       const margin = Math.ceil(reach + s.wave + s.step * 2);
       const area = (size.width + margin * 2) * (size.height + margin * 2);
-      const step = Math.max(s.step, Math.sqrt(area / MAX_DOTS));
+      // Auf schmalen Viewports deutlich weniger Punkte: der Hintergrund ist dort
+      // ohnehin kaum unterscheidbar, die GPU-/CPU-Kosten (und damit TBT) aber hoch.
+      const dotCap = size.width < 700 ? MOBILE_MAX_DOTS : MAX_DOTS;
+      const step = Math.max(s.step, Math.sqrt(area / dotCap));
       const key = `${size.width}|${size.height}|${step}|${s.pattern}|${margin}`;
       if (key === layoutKey) return;
       layoutKey = key;
@@ -432,7 +436,7 @@ const DotField = ({
       const cssHeight = Math.max(1, rect.height);
       const ratio = Math.min(
         window.devicePixelRatio || 1,
-        s.maxRatio,
+        cssWidth < 700 ? 1.5 : s.maxRatio,
         Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight))
       );
       const width = Math.max(1, Math.round(cssWidth * ratio));
