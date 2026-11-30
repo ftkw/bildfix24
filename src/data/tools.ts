@@ -32,9 +32,9 @@ export interface Tool {
  */
 export const SITE = {
   name: 'bildfix24',
-  domain: null as string | null,
+  domain: 'bildfix24.de' as string | null,
   url: import.meta.env.PUBLIC_SITE_URL ?? 'https://bildfix24.pages.dev',
-  email: 'oldniko117@gmail.com',
+  email: 'hallo@bildfix24.de',
   tagline: 'Bildwerkzeuge direkt im Browser',
   description:
     'Kostenlose Bildwerkzeuge für Deutschland: Bilder zuschneiden, komprimieren, Größe ändern, konvertieren, Wasserzeichen hinzufügen, als PDF speichern, zu einem Bild zusammenfügen oder in Graustufen umrechnen. Ohne Upload, ohne Anmeldung.'
