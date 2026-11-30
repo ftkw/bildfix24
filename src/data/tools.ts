@@ -128,6 +128,59 @@ export const guides = [
   }
 ];
 
+/**
+ * Anleitungen mit festem Ziel – bewusst getrennt von `guides`.
+ *
+ * `guides` sind Ratgeber zu Recht und Bildschutz und werden auf der Startseite
+ * als eigener Themenblock gezeigt. Diese Liste hier sind Werkstatt-Seiten
+ * («auf X KB bringen», «für Y zuschneiden»). Sie stehen im Footer jeder Seite,
+ * damit sie nicht nur über einen Link am Ende einer Werkzeugseite erreichbar
+ * sind – ein Ziel, das nur zwei Klicks tief und am Seitenende verlinkt ist,
+ * wird von Crawlern deutlich seltener besucht.
+ */
+export const anleitungen = [
+  {
+    href: '/bildgroessen-tabelle/',
+    title: 'Bildgrößen-Tabelle',
+    desc: 'Pixelmaße für Social Media, Druck und Behörden – eine Tabelle statt sechs Suchen.'
+  },
+  {
+    href: '/bild-auf-1-mb-verkleinern/',
+    title: 'Bild auf 1 MB verkleinern',
+    desc: 'Die häufigste Obergrenze in Formularen und Mailanhängen, meist ohne Auflösungsverlust.'
+  },
+  {
+    href: '/bild-auf-500-kb-verkleinern/',
+    title: 'Bild auf 500 KB verkleinern',
+    desc: 'Für Bewerbungsportale und Behördenformulare, mit Werten für weitere Zielgrößen.'
+  },
+  {
+    href: '/bild-auf-200-kb-verkleinern/',
+    title: 'Bild auf 200 KB verkleinern',
+    desc: 'Hier muss die Auflösung mit – mit Tabelle, welche Kantenlänge je Motiv noch trägt.'
+  },
+  {
+    href: '/bild-auf-100-kb-verkleinern/',
+    title: 'Bild auf 100 KB verkleinern',
+    desc: 'Die enge Grenze, bei der Kompression allein nicht mehr reicht.'
+  },
+  {
+    href: '/bild-fuer-e-mail-verkleinern/',
+    title: 'Bild für E-Mail verkleinern',
+    desc: 'Wie viele Fotos in einen Anhang passen und warum die Summe zählt.'
+  },
+  {
+    href: '/kleinanzeigen-bilder-verkleinern/',
+    title: 'Bilder für Kleinanzeigen',
+    desc: 'Handyfotos für Anzeigen: schnell hochgeladen und in der Anzeige noch scharf.'
+  },
+  {
+    href: '/passfoto-zuschneiden/',
+    title: 'Passfoto zuschneiden',
+    desc: 'Biometrisches Format 35 × 45 mm mit Kopfhöhe und Hintergrundvorgaben.'
+  }
+];
+
 export function getTool(key: ToolKey): Tool {
   const tool = tools.find(item => item.key === key);
   if (!tool) throw new Error(`Unbekanntes Werkzeug: ${key}`);

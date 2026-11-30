@@ -1,5 +1,5 @@
 ---
-import { tools, guides, SITE } from '../data/tools';
+import { tools, guides, anleitungen, SITE } from '../data/tools';
 
 const year = new Date().getFullYear();
 // Der Widerrufslink gehört zum Einwilligungsbanner. Ohne eingebundene Werbung
@@ -38,6 +38,15 @@ const [brandName, brandTld] = SITE.domain ? SITE.domain.split(/\.(?=[^.]+$)/) : 
           <li><a href="/bildschutz/">Bildschutz</a></li>
           {guides.map(guide => (
             <li><a href={guide.href}>{guide.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Anleitungen</h3>
+        <ul>
+          {anleitungen.map(item => (
+            <li><a href={item.href}>{item.title}</a></li>
           ))}
         </ul>
       </div>
