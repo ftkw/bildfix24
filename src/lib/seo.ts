@@ -31,7 +31,12 @@ export function organizationSchema() {
     '@type': 'Organization',
     name: SITE.name,
     url: SITE.url,
-    description: SITE.description
+    description: SITE.description,
+    email: SITE.email,
+    // sameAs verbindet die Marke mit ihren Auftritten anderswo. Für die
+    // KI-Suche ist das der einzige Weg, „bildfix24.de" und „bildfix24 auf
+    // Pinterest" als dieselbe Entität zu lesen, statt als zwei Namen.
+    sameAs: ['https://www.pinterest.com/oldniko117/']
   };
 }
 
