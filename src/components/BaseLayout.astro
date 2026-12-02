@@ -65,6 +65,17 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
+    {/* Reichweitenmessung: Cloudflare Web Analytics, cookielos.
+        Das Snippet steht bewusst im Quelltext statt in der Pages-Integration –
+        die zählte auch die alte pages.dev-Adresse mit und teilte die Zahlen
+        auf zwei Properties auf. Token gehört zur Property „bildfix24.de“. */}
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "c4dee539b5fc4939943e0963fc91bc8"}'
+    ></script>
+
     {jsonLd.map(schema => (
       <script type="application/ld+json" set:html={ldJson(schema)} />
     ))}

@@ -76,6 +76,15 @@ Ohne gesetzte Variable gilt `https://bildfix24.pages.dev`. Auf Cloudflare Pages
 genügt es, `PUBLIC_SITE_URL` als Umgebungsvariable zu setzen – im Code muss dafür
 nichts geändert werden.
 
+### Reichweitenmessung
+
+Das Beacon von Cloudflare Web Analytics steht in `BaseLayout.astro`, nicht in
+der Pages-Integration. Grund: Die Integration zählte jede Property mit
+`bildfix24.pages.dev` im Hostnamen und teilte die Zahlen dadurch auf zwei
+Properties auf. Eine Property (`bildfix24.de`, automatische Einrichtung der
+Zone) genügt. Der Dienst ist cookielos und braucht keine Einwilligung,
+siehe Datenschutzerklärung Abschnitt 5.
+
 ## Tests
 
 Die Werkzeuge werden im echten Browser geprüft, nicht mit Mocks:
