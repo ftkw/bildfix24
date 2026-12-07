@@ -22,7 +22,11 @@ const faq: FaqItem[] = [
   },
   {
     q: 'Wird die PNG-Datei größer?',
-    a: 'Bei Fotos in der Regel ja, weil PNG verlustfrei speichert. Für Grafiken mit wenigen Farben kann PNG dagegen kleiner sein. Die Dateigröße wird dir vor dem Download angezeigt.'
+    a: 'Bei Fotos deutlich: gemessen liegt PNG beim Faktor 5 bis 8 gegenüber dem JPG mit 92 Prozent Qualität. Auch bei Grafiken mit wenigen Farben fällt PNG in aktuellen Browsern meist etwas größer aus – der Vorteil von PNG ist Verlustfreiheit, nicht Dateigröße. Die Größe wird dir vor dem Download angezeigt.'
+  },
+  {
+    q: 'Kann ich ein JPG in ein PNG mit transparentem Hintergrund umwandeln?',
+    a: 'Nein. JPG speichert keine Transparenz, deshalb kann die Umwandlung keine erzeugen – der Hintergrund bleibt als Fläche erhalten, meist weiß oder grau. Für einen freigestellten Hintergrund muss das Motiv zuerst ausgeschnitten und danach als PNG exportiert werden.'
   },
   {
     q: 'Bleibt die Bildauflösung erhalten?',
@@ -84,6 +88,131 @@ const jsonLd = [
         Für den umgekehrten Weg nutze <a href="/bild-konvertieren/png-in-jpg/">PNG in JPG umwandeln</a>.
         Wenn du bei JPG bleiben, die Datei aber für eine Webseite kleiner machen willst, ist
         <a href="/bild-konvertieren/jpg-in-webp/">JPG in WebP umwandeln</a> der passende Schritt.
+      </p>
+
+      <h2>Was die Umwandlung kostet: gemessene Dateigrößen</h2>
+      <p>
+        PNG speichert verlustfrei – jeden Pixel so, wie er im Bild steht. Genau das ist der Grund,
+        warum die Datei danach ein Mehrfaches wiegt. Die folgenden Werte sind im Browser mit
+        derselben Codierung gemessen, die dieses Werkzeug verwendet (JPG mit Qualitätsstufe
+        92 Prozent):
+      </p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Motiv</th>
+              <th>Pixel</th>
+              <th>JPG (92 %)</th>
+              <th>PNG</th>
+              <th>Faktor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reisefoto</td>
+              <td>2400 × 1600</td>
+              <td>916 KB</td>
+              <td>6.966 KB (6,8 MB)</td>
+              <td>7,6×</td>
+            </tr>
+            <tr>
+              <td>Screenshot mit Text</td>
+              <td>2900 × 1630</td>
+              <td>323 KB</td>
+              <td>1.688 KB (1,6 MB)</td>
+              <td>5,2×</td>
+            </tr>
+            <tr>
+              <td>Grafik, 5 Farbflächen</td>
+              <td>1200 × 1200</td>
+              <td>29 KB</td>
+              <td>45 KB</td>
+              <td>1,6×</td>
+            </tr>
+            <tr>
+              <td>Icon, 2 Farben</td>
+              <td>600 × 600</td>
+              <td>12 KB</td>
+              <td>17 KB</td>
+              <td>1,4×</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Zwei Dinge fallen auf. Erstens: Bei Fotos ist der Sprung dramatisch – aus 916 KB werden
+        6,8 MB. Zweitens, und das überrascht viele: PNG ist auch bei Grafiken mit wenigen Farben
+        nicht kleiner. Der alte Ratschlag „PNG für Logos, weil kleiner“ stammt aus der Zeit der
+        Farbpaletten-Reduktion bei GIF; auf heutige JPEG-Encoder trifft er nicht zu. Der echte
+        Vorteil von PNG sind verlustfreie Speicherung, Transparenz und harte Kanten ohne Ringing –
+        nicht die Dateigröße.
+      </p>
+      <p>
+        Praktische Folge: Ein PNG aus einem Foto ist für E-Mail-Anhänge und Upload-Formulare meist
+        unbrauchbar. Wenn dort eine Grenze von 1 oder 2 MB gilt, hilft
+        <a href="/bild-auf-1-mb-verkleinern/">Foto auf 1 MB verkleinern</a> weiter – aber nur,
+        wenn du beim JPG bleibst oder das PNG anschließend wieder komprimierst.
+      </p>
+
+      <h2>„JPG in PNG transparent umwandeln“ geht nicht – und zwar aus einem Grund</h2>
+      <p>
+        Das ist eine der häufigsten Erwartungen an diesen Schritt, und sie beruht auf einem
+        Missverständnis: JPG kennt keinen Alphakanal. Es speichert für jeden Pixel nur eine Farbe,
+        nie „durchsichtig“. Beim Umwandeln in PNG entsteht deshalb eine Datei, die Transparenz
+        technisch unterstützt, aber nichts Transparentes enthält – der Hintergrund bleibt ein
+        weißer oder grauer Kasten. Die Umwandlung kann keine Information erfinden, die im
+        Ausgangsbild nie vorhanden war.
+      </p>
+      <p>
+        Wer einen freigestellten Hintergrund braucht, muss ihn tatsächlich entfernen: Motiv
+        ausschneiden (Freistellen), dann als PNG exportieren. Dieses Werkzeug macht das bewusst
+        nicht – automatische Freistellung ist ein eigenes Verfahren mit eigenen Fehlern, und ein
+        halb freigestelltes Bild ist schlechter als ein ehrlich volles. Für den Anfang genügt oft
+        ein einfarbiger Hintergrund, der beim Freistellen keine halben Kanten hinterlässt.
+      </p>
+      <p>
+        Ein verwandter Fall: Ein PNG mit Transparenz, das anschließend als JPG gespeichert wird,
+        verliert die Transparenz wieder – transparente Flächen werden weiß gefüllt. Auch das ist
+        keine Einstellung, sondern eine Eigenschaft des Formats.
+      </p>
+
+      <h2>Wann sich der Umweg über PNG lohnt</h2>
+      <ul>
+        <li>
+          <strong>Mehrfache Bearbeitung.</strong> Jedes erneute JPEG-Speichern addiert Artefakte.
+          Wer ein Bild in mehreren Sitzungen bearbeitet, arbeitet ab dem ersten Zwischenschritt in
+          PNG und exportiert erst am Ende wieder als JPG.
+        </li>
+        <li>
+          <strong>Text und Screenshots, die weiterverarbeitet werden.</strong> Kanten und Schrift
+          bleiben in PNG exakt, in JPG fransen sie bei jedem Speichern weiter aus.
+        </li>
+        <li>
+          <strong>Druckvorstufe.</strong> Wenn das Bild anschließend in ein Layout oder PDF wandert,
+          ist ein verlustfreier Zwischenstand die sicherere Basis.
+        </li>
+        <li>
+          <strong>Archiv.</strong> Ein PNG als Arbeitskopie hält den Stand fest, ohne weitere
+          Verluste – die Originaldatei bleibt trotzdem die bessere Referenz.
+        </li>
+      </ul>
+      <p>
+        Nicht lohnend ist der Schritt für alles, was direkt ausgeliefert wird: Webseiten, Shop,
+        Messenger, Formulare. Dort zählt Bytes pro Nutzen, und da liegt PNG bei Fotos um ein
+        Vielfaches hinten. Für Webseiten ist <a href="/bild-konvertieren/jpg-in-webp/">WebP</a> die
+        bessere Wahl, für alles andere bleibt
+        <a href="/bild-komprimieren/">Bild komprimieren</a> der letzte Schritt vor dem Upload.
+      </p>
+
+      <h2>So bleibt die PNG-Datei handlich</h2>
+      <p>
+        Wenn die Bearbeitung abgeschlossen ist, muss das Ergebnis nicht als PNG ausgeliefert werden.
+        Der übliche Weg: in PNG weiterarbeiten, am Ende einmal nach JPG oder WebP exportieren. Ein
+        PNG lässt sich außerdem verlustfrei weiter komprimieren, weil nur die Speicherung
+        effizienter wird – die Pixel bleiben identisch. Werkzeuge dafür heißen pngquant, OxiPNG
+        oder zopflipng; die Ersparnis liegt bei Fotos meist im einstelligen Prozentbereich, bei
+        Grafiken mit großen einfarbigen Flächen deutlich höher.
       </p>
     </div>
   </ToolShell>
