@@ -170,6 +170,54 @@ const jsonLd = [
         Für den allgemeinen Überblick über alle drei Formate gibt es
         <a href="/bild-konvertieren/">Bild konvertieren</a>.
       </p>
+
+      <h2>WebP kann verlustfrei oder verlustbehaftet sein</h2>
+      <p>
+        „WebP“ ist keine einzelne Kodierung, sondern ein Container für mehrere Varianten. Unter
+        derselben Dateiendung stecken entweder ein verlustbehafteter Modus (vergleichbar mit JPG)
+        oder ein verlustfreier Modus (vergleichbar mit PNG) – dazu kommt eine Variante, die mehrere
+        Bilder und damit Animationen enthalten kann. Welche davon in deiner Datei steckt, siehst du
+        ihr von außen nicht an.
+      </p>
+      <p>
+        Das ist für die Umwandlung relevant, weil die beiden Fälle unterschiedlich reagieren:
+      </p>
+      <ul>
+        <li>
+          <strong>Verlustbehaftetes WebP:</strong> Beim Umwandeln in JPG wird ein zweites Mal
+          komprimiert. Ein einzelner Schritt ist meist unauffällig; wer mehrfach hin und her
+          wandelt, sieht die Spuren.
+        </li>
+        <li>
+          <strong>Verlustfreies WebP:</strong> Hier wird zum ersten Mal Qualität weggeworfen. Das
+          Ergebnis kann deutlich schlechter aussehen als die Ausgangsdatei – und gleichzeitig
+          kleiner sein, was den Verlust verschleiert.
+        </li>
+      </ul>
+
+      <h3>Wie du erkennst, welche Variante du hast</h3>
+      <p>
+        Ein brauchbarer Anhaltspunkt ist die Dateigröße im Verhältnis zum Motiv. Ein verlustfreies
+        WebP liegt bei Fotos typischerweise in der Größenordnung einer PNG-Datei, also grob beim
+        Fünf- bis Zehnfachen eines vergleichbaren JPG. Wenn deine WebP-Datei dagegen nur halb so groß
+        ist wie ein JPG desselben Motivs, ist sie mit hoher Wahrscheinlichkeit verlustbehaftet
+        erzeugt worden – dann ist die Umwandlung unkritisch.
+      </p>
+      <p>
+        Ist die Datei auffällig groß, lohnt ein Blick auf das Ergebnis: Vergleiche im Werkzeug die
+        Vorschau vor dem Download. Wenn Kanten weich werden oder Flächen fleckig wirken, war die
+        Ausgangsdatei verlustfrei und die Umwandlung zu aggressiv – dann hilft es, die Qualitätsstufe
+        auf 90 bis 95 Prozent zu setzen.
+      </p>
+
+      <h3>Animiertes WebP: nur das erste Bild bleibt</h3>
+      <p>
+        Eine animierte WebP-Datei verhält sich wie ein kurzes Video ohne Ton. JPG kennt nur ein
+        Einzelbild – beim Umwandeln wird deshalb nur das erste Bild gespeichert, die Animation geht
+        verloren. Das ist keine Fehlfunktion, sondern eine Eigenschaft des Zielformats. Wer die
+        Bewegung erhalten will, muss bei WebP bleiben oder auf ein Videoformat ausweichen; wer nur ein
+        Standbild braucht, ist mit JPG richtig bedient.
+      </p>
     </div>
   </ToolShell>
 </BaseLayout>

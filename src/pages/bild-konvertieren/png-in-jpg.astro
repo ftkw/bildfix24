@@ -84,6 +84,63 @@ const jsonLd = [
         Wenn du die Transparenz behalten möchtest, wandle stattdessen in WebP um. Für den umgekehrten
         Weg gibt es <a href="/bild-konvertieren/jpg-in-png/">JPG in PNG umwandeln</a>.
       </p>
+
+      <h2>Warum Schrift in JPG unscharf wird</h2>
+      <p>
+        Bei Screenshots, Folien, Diagrammen und allen Bildern mit Text ist die Umwandlung in JPG
+        meist die falsche Entscheidung – auch wenn die Datei dadurch deutlich kleiner wird. Der Grund
+        steckt im Verfahren und nicht in einer schlechten Einstellung.
+      </p>
+      <p>
+        JPG speichert Helligkeit und Farbe getrennt, und zwar mit unterschiedlicher Genauigkeit: Die
+        Helligkeit bleibt vollständig erhalten, die Farbinformation wird dagegen häufig auf ein
+        Viertel der Auflösung reduziert (Fachbegriff: Chroma-Subsampling 4:2:0). Für Landschaften und
+        Porträts fällt das nicht auf, weil das Auge dort auf Helligkeitsunterschiede reagiert. An
+        schwarzen Buchstaben auf weißem Grund ist es jedoch sichtbar: Die Kante zwischen Text und
+        Hintergrund ist ein extremer Kontrast, den das reduzierte Farbraster nicht sauber abbilden
+        kann. Es entstehen weiche Kanten und farbige Säume – Buchstaben wirken ausgefranst, kleine
+        Schrift wird unleserlich.
+      </p>
+      <p>
+        Ein gemessener Vergleich macht das Ausmaß deutlich: Ein Screenshot mit 2900 × 1630 Pixeln
+        schrumpft von 1688 KB als PNG auf 323 KB als JPG bei 92 Prozent Qualität – auf rund ein
+        Fünftel. Für ein Foto wäre das ein guter Tausch. Für ein Bild, dessen einziger Inhalt Text
+        ist, ist es ein schlechter: Die 1365 KB Ersparnis bezahlt man mit unscharfer Schrift.
+      </p>
+
+      <h3>Wann der Kompromiss trotzdem richtig ist</h3>
+      <p>
+        Es gibt Fälle, in denen die Vorgabe wichtiger ist als die Qualität: ein Formular, das
+        ausschließlich JPG akzeptiert und die Datei auf 200 KB begrenzt; ein Vorschaubild, das nur als
+        Miniatur auf einem Bildschirm erscheint; ein Beleg, den jemand nur überfliegen soll. Dann ist
+        ein JPG mit 95 Prozent Qualität und reduzierter Kantenlänge die bessere Wahl als ein
+        PNG-Dokument, das am Größenlimit scheitert.
+      </p>
+      <p>
+        Für alles, was tatsächlich gelesen werden soll, bleibt PNG oder WebP die richtige Wahl. Wenn
+        nur die Größe das Problem ist, hilft eher
+        <a href="/bild-komprimieren/">Bild komprimieren</a> mit einer Zielgröße – dabei lässt sich
+        die Auflösung gezielt so weit senken, wie es für lesbaren Text nötig ist, statt das ganze
+        Farbraster zu verwerfen.
+      </p>
+
+      <h3>Kleiner durch Format oder kleiner durch Pixel</h3>
+      <p>
+        Zwei Vorgänge werden oft verwechselt, weil beide die Dateigröße senken: das Ändern des
+        Formats und das Verkleinern der Pixelmaße. Sie wirken unterschiedlich. Ein Formatwechsel
+        lässt die Abmessungen unangetastet – dasselbe Bild, anders gespeichert, mit den oben
+        beschriebenen Folgen für Kanten und Text. Eine Verkleinerung der Pixelmaße entfernt dagegen
+        Bildinhalt: Aus 3000 Pixeln Breite werden 1500, und damit halbiert sich auch die Information,
+        die überhaupt gespeichert werden kann.
+      </p>
+      <p>
+        Für ein Foto, das ohnehin nur in einem Fenster von 800 Pixeln angezeigt wird, ist die
+        Verkleinerung der ehrlichere Weg: Es geht keine Qualität an Stellen verloren, die jemand
+        sehen könnte, und das Ergebnis bleibt scharf. Diese Seite ändert nur das Format – wenn die
+        Pixelmaße zu groß sind, gehört der Schritt nach
+        <a href="/bildgroesse-aendern/">Bildgröße ändern</a> oder in die Zielgrößen-Funktion des
+        Kompressors.
+      </p>
     </div>
   </ToolShell>
 </BaseLayout>

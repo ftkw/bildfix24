@@ -53,6 +53,95 @@ const crumbs: Crumb[] = [
           <li>Es werden keine eigenen Wasserzeichen in Nutzerbilder eingefügt.</li>
         </ul>
 
+        <h2>Wie die Zahlen in den Ratgebern entstehen</h2>
+        <p>
+          In mehreren Artikeln stehen konkrete Dateigrößen – etwa dass dasselbe Foto als PNG rund
+          siebenmal so groß ist wie als JPG. Solche Werte sind nicht geschätzt und nicht aus anderen
+          Quellen übernommen. Sie entstehen mit derselben Methode, die auch das Werkzeug verwendet:
+        </p>
+        <ol>
+          <li>
+            Das Bild wird in ein Canvas-Element gezeichnet, ohne es vorher zu skalieren – sonst
+            würde die Messung die Auflösung mitbewerten statt das Format.
+          </li>
+          <li>
+            Die Ausgabe entsteht über <code>canvas.toBlob()</code> mit dem jeweiligen Format und der
+            Qualitätsstufe, die im Werkzeug voreingestellt ist (JPG mit 0,92).
+          </li>
+          <li>
+            Es werden keine zusätzlichen Bibliotheken eingesetzt. Gemessen wird der Kodierer des
+            Browsers, den die Leserin und der Leser auch selbst benutzen – nicht ein externer
+            Encoder mit anderen Voreinstellungen.
+          </li>
+          <li>
+            Die Messung wird wiederholt; bleibt das Ergebnis stabil, wird es übernommen. Schwankt es,
+            steht der Bereich im Text statt einer Scheinzahl.
+          </li>
+        </ol>
+        <p>
+          Der Grund für diesen Aufwand: Zahlen aus zweiter Hand sind der häufigste Grund, warum
+          Ratgeber veralten. Wenn eine Angabe hier steht, lässt sie sich mit dem verlinkten Werkzeug
+          in einer Minute nachprüfen – und wenn sie nicht mehr stimmt, ist das ein Fehler, den wir
+          korrigieren.
+        </p>
+
+        <h2>Bekannte Grenzen</h2>
+        <p>
+          Vollständigkeit gehört zur Ehrlichkeit: Es gibt Aufgaben, die diese Seite nicht lösen kann,
+          weil die Verarbeitung im Browser stattfindet und kein Server beteiligt ist.
+        </p>
+        <ul>
+          <li>
+            Sehr große Dateien können an den Arbeitsspeicher des Geräts stoßen – bei mehreren
+            hundert Megapixeln bricht die Verarbeitung auf schwächeren Geräten ab.
+          </li>
+          <li>
+            Spezialformate wie RAW, TIFF oder AVIF werden nicht in jedem Browser dekodiert;
+            HEIC funktioniert nur dort, wo der Browser den Apple-Codec mitbringt.
+          </li>
+          <li>
+            Eine echte Farbprofil-Konvertierung (etwa CMYK für den Druck) ist nicht Teil des
+            Funktionsumfangs. Für Druckdaten bleibt ein Bildbearbeitungsprogramm die richtige Wahl.
+          </li>
+        </ul>
+        <p>
+          Wo eine Aufgabe außerhalb dieser Grenzen liegt, sagen wir das im Ratgeber – statt eine
+          Funktion zu versprechen, die beim Klick nicht funktioniert.
+        </p>
+
+        <h2>Wer das betreibt</h2>
+        <p>
+          Die Seite wird von einer Einzelperson betrieben, ohne Redaktionsteam und ohne Agentur. Das
+          hat Folgen, die hier stehen sollten: Neue Werkzeuge entstehen langsam, und die Texte
+          werden von derselben Person geprüft, die den Code schreibt. Der Vorteil ist, dass
+          Beschreibungen und tatsächliches Verhalten nicht auseinanderlaufen können – der Nachteil,
+          dass nicht jede Anfrage sofort beantwortet wird.
+        </p>
+
+        <h2>Was sich ändert</h2>
+        <p>
+          Änderungen an Werkzeugen und Texten werden gesammelt dokumentiert, nicht stillschweigend
+          eingespielt. Zwei Beispiele aus der jüngeren Vergangenheit:
+        </p>
+        <ul>
+          <li>
+            Der Kompressions-Regler bekam eine Option, eine Zielgröße vorzugeben, statt nur eine
+            Qualitätsstufe. Damit ließ sich die Frage „wie komme ich unter 1 MB“ ohne Rechnen
+            beantworten.
+          </li>
+          <li>
+            Eine Aussage in einem Ratgeber wurde korrigiert: Die Behauptung, PNG sei bei wenigen
+            Farben kleiner als JPG, stammt aus der Zeit der GIF-Paletten und trifft auf heutige
+            JPEG-Kodierer nicht zu. Die Messung zeigte bei allen vier getesteten Motiven das
+            Gegenteil, auch bei einem Zweifarben-Icon.
+          </li>
+        </ul>
+        <p>
+          Der zweite Punkt ist der wichtigere: Eine Seite, die nur Zusätze kennt und nie etwas
+          zurücknimmt, ist keine verlässliche Quelle – auch wenn jede einzelne Aussage für sich
+          plausibel klingt.
+        </p>
+
         <h2>Transparenz</h2>
         <p>
           Es gibt keine Bezahlschranke und keine Funktion, die nur gegen Bezahlung verfügbar wäre.

@@ -149,19 +149,82 @@ const jsonLd = [
         statt mit einer festen Zahl zu werben.
       </p>
 
-      <h3>Wann WebP die richtige Wahl ist</h3>
-      <ul>
-        <li>Bilder, die auf einer Webseite oder in einem Onlineshop ausgeliefert werden.</li>
-        <li>Galerien und Übersichtsseiten mit vielen Bildern, bei denen jedes Kilobyte zählt.</li>
-        <li>Bilder mit Transparenz, die trotzdem klein bleiben sollen.</li>
-      </ul>
+      <h2>„Gleiche Qualitätsstufe“ ist ein irreführender Vergleich</h2>
+      <p>
+        Die Prozentangabe hinter dem Regler bedeutet bei JPG und WebP nicht dasselbe. Beide Skalen
+        reichen von 0 bis 100, sind aber unterschiedlich kalibriert: WebP 80 % sieht in der Regel
+        eher aus wie JPG 90 %, nicht wie JPG 80 %. Wer beide Formate mit derselben Zahl vergleicht,
+        vergleicht zwei verschiedene Dinge.
+      </p>
+      <p>
+        Der Unterschied lässt sich messen. Zwei echte Dateien, umgewandelt im Browser über die
+        Canvas-API, Werte in Kilobyte:
+      </p>
+      <div style="overflow-x: auto;">
+        <table>
+        <thead>
+          <tr>
+            <th>Motiv</th>
+            <th>JPG 92 %</th>
+            <th>WebP 80 %</th>
+            <th>WebP 95 %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Foto, 2400 × 1600 px</td>
+            <td>916 KB</td>
+            <td><strong>440 KB</strong> (−52 %)</td>
+            <td>990 KB (+8 %)</td>
+          </tr>
+          <tr>
+            <td>Screenshot, 2900 × 1630 px</td>
+            <td>323 KB</td>
+            <td><strong>67 KB</strong> (−79 %)</td>
+            <td>182 KB (−44 %)</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p>
+        Der letzte Spaltenwert ist der interessante: Bei 95 % wird das WebP des Fotos <em>größer</em>
+        als das JPG bei 92 %. Das ist kein Fehler, sondern der Beleg dafür, dass die Skalen nicht
+        ineinandergreifen. Wer WebP einsetzt, um zu sparen, sollte bei 75 bis 80 Prozent arbeiten –
+        nicht bei 95, weil die Zahl höher klingt.
+      </p>
+      <p>
+        Die Ersparnis hängt stark am Motiv: Screenshots und Grafiken mit Text profitieren deutlich
+        stärker als detailreiche Fotos, weil WebP flächige Bereiche effizienter ablegt. Eine pauschale
+        Angabe wie „30 Prozent kleiner“ trifft deshalb für manche Bilder zu und für andere nicht.
+      </p>
 
-      <h3>Wann du bei JPG bleiben solltest</h3>
+      <h3>Was du für die kleineren Dateien aufgibst</h3>
+      <p>
+        WebP wird von allen aktuellen Browsern angezeigt – das ist der Grund, warum es im Netz
+        inzwischen Standard ist. Außerhalb des Browsers ist die Unterstützung lückenhaft:
+      </p>
       <ul>
-        <li>Druckvorlagen und alles, was an eine Druckerei geht.</li>
-        <li>Uploads in Formularen, Portalen und Bewerbungssystemen.</li>
-        <li>Weitergabe an Personen, bei denen du nicht weißt, womit sie die Datei öffnen.</li>
+        <li>
+          <strong>Office und ältere Programme:</strong> Ältere Word-Versionen und viele
+          Bildverwaltungen zeigen eine WebP-Datei nicht als Vorschau an.
+        </li>
+        <li>
+          <strong>E-Mail:</strong> Ein WebP im Anhang ist für Empfänger ohne passenden Viewer eine
+          Datei, die sich nicht öffnen lässt – für Bewerbungen und Behördenschreiben die falsche Wahl.
+        </li>
+        <li>
+          <strong>Formulare und Portale:</strong> Viele Upload-Felder prüfen die Dateiendung und
+          lehnen WebP ab, auch wenn das Bild technisch in Ordnung wäre.
+        </li>
+        <li>
+          <strong>Druck:</strong> Druckereien erwarten JPG oder TIFF; WebP ist dort kein übliches
+          Übergabeformat.
+        </li>
       </ul>
+      <p>
+        Praktische Regel: WebP für alles, was auf einer Webseite ausgeliefert wird. JPG für alles,
+        was an Menschen oder Systeme geht, deren Umgebung du nicht kennst.
+      </p>
 
       <h2>Verwandte Schritte</h2>
       <p>

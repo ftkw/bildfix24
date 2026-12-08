@@ -167,6 +167,46 @@ const jsonLd = [
         umgekehrten Fall gibt es <a href="/bild-konvertieren/jpg-in-webp/">JPG in WebP</a>, und der
         Überblick über alle Richtungen steht unter <a href="/bild-konvertieren/">Bild konvertieren</a>.
       </p>
+
+      <h2>Was PNG nicht kann: Verlorenes zurückholen</h2>
+      <p>
+        Der häufigste Irrtum zu diesem Werkzeug: „Die WebP-Datei ist unscharf, ich wandle sie in PNG
+        um und dann ist sie wieder gut.“ Das funktioniert nicht, und zwar aus einem grundsätzlichen
+        Grund.
+      </p>
+      <p>
+        War die WebP-Datei verlustbehaftet gespeichert, hat der Encoder Details bereits entfernt –
+        feine Strukturen, Farbabstufungen, die Schärfe an Kanten. Diese Information existiert in der
+        Datei nicht mehr. Beim Umwandeln in PNG wird der vorhandene Zustand übernommen, nicht
+        rekonstruiert: Das Ergebnis ist verlustfrei gespeichert, sieht aber genauso aus wie vorher –
+        nur größer. Aus einer unscharfen Datei wird durch ein verlustfreies Format keine scharfe.
+      </p>
+      <p>
+        Die Unterscheidung ist wichtig, weil beide Aussagen ähnlich klingen, aber verschiedene Dinge
+        meinen: PNG verhindert <em>weitere</em> Verluste bei jedem neuen Speichern. Es macht bereits
+        entstandene Verluste nicht rückgängig. Wer die volle Qualität braucht, muss die
+        Originaldatei haben – die Umwandlung kann sie nicht ersetzen.
+      </p>
+
+      <h2>Metadaten bleiben auf der Strecke</h2>
+      <p>
+        Beim Umwandeln über den Browser wird das Bild als Pixelmuster neu geschrieben. Dabei gehen die
+        Begleitdaten verloren, die in der Originaldatei stecken:
+      </p>
+      <ul>
+        <li>Aufnahmedatum und Kameramodell (EXIF)</li>
+        <li>Urheber- und Copyright-Vermerk (IPTC)</li>
+        <li>Geokoordinaten, sofern die Kamera sie gespeichert hat</li>
+        <li>Farbprofil, das die Farbdarstellung auf verschiedenen Geräten angleicht</li>
+      </ul>
+      <p>
+        Für die meisten Zwecke ist das ein Vorteil – wer ein Foto veröffentlicht, will oft weder
+        Wohnort noch Kameradaten mitliefern. Für zwei Gruppen ist es ein Nachteil: Wer seine
+        Urheberschaft im Bild vermerkt hat, verliert diesen Nachweis; und wer Farben exakt
+        weitergeben muss, sollte die Umwandlung in einem Programm durchführen, das das Farbprofil
+        übernimmt. Beides ist kein Fehler des Werkzeugs, sondern eine Eigenschaft der Verarbeitung im
+        Browser – sie steht hier, damit die Entscheidung bewusst fällt.
+      </p>
     </div>
   </ToolShell>
 </BaseLayout>
