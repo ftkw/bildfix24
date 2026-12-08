@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'DPI und Pixel', href: '/ratgeber/dpi-und-pixel/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Kann ich die DPI erhöhen, um die Qualität zu verbessern?',
+    a: 'Nein. Die DPI-Angabe in einer Datei ist ein Wert, der beim Ausdruck interpretiert wird – sie beschreibt, wie dicht die vorhandenen Pixel gesetzt werden sollen. Pixel hinzufügen kann sie nicht. 300 DPI aus 1000 Pixeln Breite ergeben einen Ausdruck von 8,5 Zentimetern; für mehr Breite braucht man mehr Pixel, nicht eine höhere Zahl im Feld.'
+  },
+  {
+    q: 'Wie viele Pixel brauche ich für einen 10 × 15 cm-Abzug?',
+    a: 'Bei 300 DPI etwa 1181 × 1772 Pixel. Die Rechnung: 10 cm sind 3,94 Zoll, mal 300 ergibt 1181. Für 13 × 18 cm sind es rund 1535 × 2126 Pixel.'
+  },
+  {
+    q: 'Reichen 150 DPI nicht auch?',
+    a: 'Für Poster und alles, was aus einigem Abstand betrachtet wird, meist ja. Für ein Foto in der Hand oder ein Fotobuch sind 300 DPI der sichere Wert, weil man dort Details aus nächster Nähe sieht.'
+  },
+  {
+    q: 'Warum steht bei Webseiten oft 72 DPI?',
+    a: 'Das ist eine alte Konvention aus der Zeit, als Bildschirme tatsächlich ungefähr 72 Punkte pro Zoll hatten. Heute hat die Angabe im Web keine Bedeutung mehr: Dort zählt ausschließlich die Pixelzahl, weil CSS-Pixel und Gerätepixel nicht mehr identisch sind.'
+  },
+  {
+    q: 'Ist DPI dasselbe wie PPI?',
+    a: 'Nicht ganz. PPI (pixels per inch) beschreibt die Pixeldichte eines Bildes oder Sensors, DPI (dots per inch) die Punktdichte eines Druckers. Im Alltag werden beide Begriffe für dasselbe verwendet – gemeint ist fast immer PPI.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'DPI und Pixel: was die Angabe wirklich bedeutet',
+    description:
+      'Warum DPI die Bildqualität nicht verbessert, wie man die nötige Pixelzahl für einen Ausdruck berechnet und welche Werte für welchen Zweck gelten.',
+    path: '/ratgeber/dpi-und-pixel/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="DPI und Pixel – was die Angabe wirklich bedeutet"
+  description="DPI beschreibt die Druckdichte, nicht die Qualität. Mit Umrechnungstabelle für 9 × 13 bis A4 und der Rechnung, wie viele Pixel ein Ausdruck braucht."
+  path="/ratgeber/dpi-und-pixel/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>DPI und Pixel</h1>
+        <p class="lead">
+          DPI ist die Zahl, die am häufigsten missverstanden wird – meist in der Annahme, ein höherer
+          Wert mache ein Bild besser. Das kann sie nicht. Sie legt lediglich fest, wie dicht die
+          vorhandenen Pixel beim Drucken gesetzt werden.
+        </p>
+
+        <h2>Was DPI aussagt – und was nicht</h2>
+        <p>
+          DPI steht für „dots per inch", also Punkte pro Zoll. Die Angabe beschreibt eine Beziehung
+          zwischen zwei Dingen: der Anzahl der Bildpunkte und der physischen Länge, auf die sie
+          verteilt werden. Sie ist damit keine Eigenschaft des Bildes, sondern eine Anweisung für die
+          Ausgabe.
+        </p>
+        <p>
+          Daraus folgt der entscheidende Punkt: Ein Bild mit 1200 × 800 Pixeln enthält immer dieselben
+          960.000 Pixel, egal ob in der Datei 72, 300 oder 1200 DPI stehen. Ändert man die Zahl im
+          DPI-Feld, ändert sich die Pixelzahl nicht – es ändert sich nur, wie groß der Ausdruck wird.
+          Bei 300 DPI ergibt dasselbe Bild einen Abzug von 10,2 × 6,8 cm, bei 150 DPI einen von
+          20,3 × 13,5 cm. Dasselbe Bild, größer gedruckt, mit weniger Details pro Zentimeter.
+        </p>
+        <p>
+          Wer ein zu kleines Bild „auf 300 DPI hochrechnet", bekommt deshalb keinen Gewinn: Die
+          Software verteilt dieselben Pixel auf mehr Fläche oder erfindet Zwischenwerte, die nicht
+          gemessen wurden. Das Ergebnis ist größer und weicher, nicht detailreicher.
+        </p>
+
+        <h2>Die einzige Formel, die man braucht</h2>
+        <p>
+          Der Zusammenhang lässt sich in einer Zeile ausdrücken:
+        </p>
+        <p>
+          <strong>Druckbreite in Zoll = Pixelbreite ÷ DPI</strong>
+        </p>
+        <p>
+          Und weil in Deutschland in Zentimetern gerechnet wird, kommt ein Faktor dazu: ein Zoll sind
+          2,54 cm. Wer von Zentimetern ausgeht und die nötige Pixelzahl sucht, rechnet:
+        </p>
+        <p>
+          <strong>Pixel = (Breite in cm ÷ 2,54) × DPI</strong>
+        </p>
+        <p>
+          Ein Beispiel: Ein Foto soll 10 cm breit gedruckt werden, bei 300 DPI. 10 ÷ 2,54 = 3,94 Zoll,
+          mal 300 ergibt 1181 Pixel. Für die Höhe dasselbe mit 15 cm: 1772 Pixel. Ein Handyfoto mit
+          4000 Pixeln Breite reicht damit für einen Abzug von 33,9 cm Breite bei 300 DPI – mehr, als
+          die meisten je drucken lassen.
+        </p>
+
+        <h2>Pixelzahlen für gängige Formate bei 300 DPI</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Größe in cm</th>
+                <th>Pixel bei 300 DPI</th>
+                <th>Pixel bei 150 DPI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Passfoto</td>
+                <td>3,5 × 4,5</td>
+                <td>413 × 531</td>
+                <td>207 × 266</td>
+              </tr>
+              <tr>
+                <td>Foto klein</td>
+                <td>9 × 13</td>
+                <td>1063 × 1535</td>
+                <td>531 × 768</td>
+              </tr>
+              <tr>
+                <td>Foto Standard</td>
+                <td>10 × 15</td>
+                <td>1181 × 1772</td>
+                <td>591 × 886</td>
+              </tr>
+              <tr>
+                <td>Foto groß</td>
+                <td>13 × 18</td>
+                <td>1535 × 2126</td>
+                <td>768 × 1063</td>
+              </tr>
+              <tr>
+                <td>Posterdruck</td>
+                <td>20 × 30</td>
+                <td>2362 × 3543</td>
+                <td>1181 × 1772</td>
+              </tr>
+              <tr>
+                <td>DIN A4</td>
+                <td>21 × 29,7</td>
+                <td>2480 × 3508</td>
+                <td>1240 × 1754</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Die 150-DPI-Spalte ist keine schlechtere Alternative, sondern eine für andere
+          Betrachtungsabstände. Ein Poster an der Wand wird aus einem Meter und mehr angesehen; dort
+          ist der Unterschied zu 300 DPI nicht wahrnehmbar. Ein Foto in der Hand wird aus 30
+          Zentimetern betrachtet, und dort sieht man ihn.
+        </p>
+
+        <h2>Warum 300 DPI zum Standard wurde</h2>
+        <p>
+          Die Zahl stammt aus dem gewerblichen Druck, nicht aus der Fotografie. Beim Rasterdruck wird
+          ein Bild in Punkte zerlegt, und die Druckvorstufe arbeitet traditionell mit einer feinen
+          Punktrasterung. 300 DPI hat sich als Wert eingebürgert, bei dem ein Foto im Betrachtungsabstand
+          von etwa 25 bis 30 Zentimetern so scharf wirkt, wie das Auge unterscheiden kann – mehr
+          Auflösung bringt dort keinen sichtbaren Zugewinn, kostet aber Speicher und Rechenzeit.
+        </p>
+        <p>
+          Für die meisten Fotodienste ist 300 DPI deshalb die Vorgabe, und einige prüfen die Pixelzahl
+          und warnen bei zu kleinen Dateien. Diese Warnung ist berechtigt: Sie bedeutet, dass der
+          Ausdruck weicher wirkt als das Original, nicht dass die Datei fehlerhaft ist.
+        </p>
+
+        <h2>Was DPI im Web nicht bedeutet</h2>
+        <p>
+          In Web-Bildern findet man oft „72 DPI" – etwa von Photoshop voreingestellt. Diese Angabe hat
+          heute keine Wirkung. Ein Browser interessiert sich ausschließlich für die Pixelzahl und
+          skaliert das Bild auf die Fläche, die das Layout vorgibt. Ob in der Datei 72 oder 300 steht,
+          ändert an der Darstellung nichts.
+        </p>
+        <p>
+          Der Grund für die Verwirrung: Als die Angabe eingeführt wurde, hatten Bildschirme tatsächlich
+          ungefähr diese Punktdichte. Moderne Displays liegen deutlich darüber – ein Notebook erreicht
+          oft 200 oder mehr Pixel pro Zoll, weshalb ein Bild in CSS-Größe auf einem solchen Schirm
+          mehr Gerätepixel belegt, als seine logische Größe vermuten lässt. Für Webseiten zählt
+          deshalb nur: genug Pixel für die größte Darstellung, nicht mehr.
+        </p>
+
+        <h2>Woran man ein zu kleines Bild erkennt</h2>
+        <ul>
+          <li>
+            <strong>Am Ausdruck:</strong> Feine Strukturen wie Blätter, Haare oder Stoffmuster
+            verschwinden, Kanten wirken treppig.
+          </li>
+          <li>
+            <strong>An der Rechnung:</strong> Pixelbreite ÷ gewünschte Breite in Zoll ergibt einen
+            Wert unter 150. Dann ist der Ausdruck in jedem Fall weicher als das Original.
+          </li>
+          <li>
+            <strong>Am Motiv:</strong> Ein Porträt verzeiht weniger Pixel als eine Landschaft, weil
+            Gesichter aus der Nähe betrachtet werden.
+          </li>
+        </ul>
+        <p>
+          Wer die Pixelzahl anpassen will, findet das Werkzeug unter
+          <a href="/bildgroesse-aendern/">Bildgröße ändern</a>. Für den Sonderfall, dass ein
+          biometrisches Passfoto in genau 35 × 45 mm und mit definierter Kopfhöhe gebraucht wird,
+          gibt es <a href="/passfoto-zuschneiden/">Passfoto zuschneiden</a> mit den Vorgaben der
+          Meldebehörden.
+        </p>
+
+        <h2>Wenn eine Datei unbedingt 300 DPI „haben muss"</h2>
+        <p>
+          Manche Portale und Druckereien verlangen nicht nur genug Pixel, sondern auch den Eintrag
+          300 DPI in den Metadaten – unabhängig davon, ob die Pixelzahl stimmt. Technisch ist das eine
+          Formalie, und sie lässt sich erfüllen, ohne das Bild zu verändern. Wichtig ist nur, die
+          Reihenfolge nicht zu verwechseln: erst die Pixelzahl richtig einstellen, dann den Wert
+          setzen. Ein Bild mit zu wenig Pixeln wird durch den Metadaten-Eintrag nicht druckfähiger –
+          es täuscht eine Qualität vor, die beim Druck sichtbar fehlt.
+        </p>
+        <p>
+          Hintergrund zu den Formaten selbst steht im Ratgeber
+          <a href="/ratgeber/bildformate-im-vergleich/">Bildformate im Vergleich</a>.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

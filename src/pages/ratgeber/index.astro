@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { ratgeber } from '../../data/ratgeber';
+import { breadcrumbSchema, type Crumb } from '../../lib/seo';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' }
+];
+---
+
+<BaseLayout
+  title="Ratgeber zu Bildgrößen, Formaten und Metadaten"
+  description="Ratgeber zu Bildformaten, Dateigrößen, DPI und Metadaten – erklärt an gemessenen Werten statt an Herstellerangaben."
+  path="/ratgeber/"
+  jsonLd={[breadcrumbSchema(crumbs)]}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Ratgeber</h1>
+      <p class="lead">
+        Die Werkzeuge beantworten das „wie". Hier steht das „warum" – und die Fälle, in denen die
+        naheliegende Antwort falsch ist.
+      </p>
+
+      <div class="grid grid--3 mt-4">
+        {ratgeber.map(item => (
+          <article class="tool-card tool-card--plain">
+            <span class="tool-card__icon"><Icon name="book" /></span>
+            <p class="small muted" style="margin: 0 0 0.2rem;">{item.topic}</p>
+            <h2 class="tool-card__title" style="font-size: 1.05rem;">{item.title}</h2>
+            <p class="tool-card__desc">{item.desc}</p>
+            <a class="tool-card__link" href={item.href}>Weiterlesen</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="prose mt-4">
+        <h2>Woran sich diese Texte halten</h2>
+        <p>
+          Alle Zahlen in den Ratgebern stammen aus Messungen mit derselben Verarbeitung, die auch die
+          Werkzeuge verwenden – nicht aus Herstellerangaben und nicht aus anderen Ratgebern
+          abgeschrieben. Wie gemessen wird, steht unter
+          <a href="/ueber-uns/">Über uns</a>.
+        </p>
+        <p>
+          Wo eine Angabe von Gerät, Browser oder App-Version abhängt, steht das im Text. Wo eine Zahl
+          nicht belastbar ist, fehlt sie – statt einer Schätzung, die später niemand mehr prüfen kann.
+          Wenn sich eine Aussage als falsch herausstellt, wird sie korrigiert und nicht stillschweigend
+          ersetzt.
+        </p>
+
+        <h2>Ratgeber oder Werkzeug?</h2>
+        <p>
+          Die Trennung ist absichtlich: Ein Werkzeug löst eine Aufgabe in wenigen Sekunden, ein
+          Ratgeber erklärt die Entscheidung dahinter. Wer nur schnell ein Bild verkleinern will,
+          braucht keinen Text. Wer wissen will, warum das Ergebnis anders aussieht als erwartet, findet
+          die Antwort hier – meist in der Reihenfolge
+          <a href="/ratgeber/bildformate-im-vergleich/">Formate</a>,
+          <a href="/ratgeber/bilddateigroesse-berechnen/">Dateigröße</a>,
+          <a href="/ratgeber/dpi-und-pixel/">Druck</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

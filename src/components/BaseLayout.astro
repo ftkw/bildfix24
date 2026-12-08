@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import CookieConsent from './CookieConsent.astro';
 import { SITE } from '../data/tools';
+import { updates, formatUpdateDate } from '../data/updates';
 import { absolute, ldJson } from '../lib/seo';
 
 interface Props {
@@ -23,6 +24,7 @@ const ogImage = absolute('/og.png');
 const ogImageAlt = `${SITE.name} – Bildwerkzeuge, die im Browser laufen`;
 // Nur laden, wenn eine Publisher-ID gesetzt ist und eine Einwilligung vorliegt.
 const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const update = updates[path];
 ---
 
 <!DOCTYPE html>
@@ -35,7 +37,7 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="de-DE" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta
       name="robots"
       content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
@@ -86,6 +88,13 @@ const adsClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     <main id="main">
       <slot />
     </main>
+    {update && (
+      <div class="container">
+        <p class="page-updated">
+          Zuletzt aktualisiert am {formatUpdateDate(update.date)}: {update.note}
+        </p>
+      </div>
+    )}
     <Footer />
     {/* Der Hinweis existiert nur, wenn es überhaupt etwas einzuwilligen gibt.
         Ohne Publisher-ID lädt die Seite keine Werbung und setzt keine Cookies –

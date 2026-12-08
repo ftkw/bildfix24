@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'HEIC oder JPG', href: '/ratgeber/heic-oder-jpg/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Was ist HEIC überhaupt?',
+    a: 'HEIC ist ein Containerformat, das Bilder nach dem HEVC-Verfahren speichert – demselben, das auch für effiziente Videos verwendet wird. Apple nutzt es seit iOS 11 als Standard für Fotos, weil es bei ähnlicher Qualität etwa halb so groß ist wie JPG.'
+  },
+  {
+    q: 'Warum kann mein Windows-PC die Fotos nicht öffnen?',
+    a: 'Weil Windows für HEIC eine zusätzliche Erweiterung braucht, die nicht in jeder Installation enthalten ist. Ohne diese Erweiterung erscheint die Datei als unbekannter Typ. Umgangswandeln in JPG löst das ohne Installation.'
+  },
+  {
+    q: 'Soll ich das iPhone auf JPG umstellen?',
+    a: 'Nur wenn die Fotos regelmäßig an Nicht-Apple-Geräte oder in Formulare gehen. Der Speichervorteil von HEIC ist real – beim Umstellen verschenkt man ihn dauerhaft, für alle künftigen Aufnahmen.'
+  },
+  {
+    q: 'Verliert man beim Umwandeln in JPG Qualität?',
+    a: 'Ja, technisch. HEIC ist verlustbehaftet, und JPG ebenfalls – beim Umwandeln wird ein zweites Mal komprimiert. In der Praxis ist der Verlust bei hoher Qualitätsstufe kaum sichtbar, aber die Bilddaten sind danach nicht mehr identisch.'
+  },
+  {
+    q: 'Was passiert mit Live Photos beim Konvertieren?',
+    a: 'Live Photos bestehen aus einem Foto und einem kurzen Video, die als Paar gespeichert werden. Beim Umwandeln in JPG bleibt nur das Standbild übrig; die Bewegung geht verloren.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'HEIC oder JPG: wann sich welches Format lohnt',
+    description:
+      'Warum das iPhone anders speichert, was HEIC gegenüber JPG kann, wo es scheitert und wann sich das Umstellen der Kameraeinstellung wirklich lohnt.',
+    path: '/ratgeber/heic-oder-jpg/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="HEIC oder JPG – wann sich welches Format lohnt"
+  description="HEIC ist halb so groß wie JPG, aber nicht überall lesbar. Wann sich das iPhone-Format lohnt, wo es scheitert und wie man ohne Qualitätsverlust wechselt."
+  path="/ratgeber/heic-oder-jpg/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>HEIC oder JPG</h1>
+        <p class="lead">
+          Wer ein iPhone benutzt, hat das Format schon ohne eigenes Zutun gewählt. Das ist meist die
+          richtige Entscheidung – bis das Foto an ein Gerät geht, das damit nichts anfangen kann.
+        </p>
+
+        <h2>Warum das iPhone anders speichert</h2>
+        <p>
+          Seit iOS 11 legt die Kamera Fotos standardmäßig im HEIC-Format ab. Die Abkürzung steht für
+          High Efficiency Image Container, und der Name beschreibt den Zweck: Das Bild wird mit dem
+          HEVC-Verfahren komprimiert, das auch für effiziente Videos verwendet wird. Bei vergleichbarer
+          Qualität ist das Ergebnis etwa halb so groß wie ein JPG.
+        </p>
+        <p>
+          Für Nutzer ist das vor allem ein Speicherplatzvorteil: doppelt so viele Fotos auf demselben
+          Gerät, schnellere Sicherungen, weniger Datenvolumen beim Hochladen. Dazu kommen Eigenschaften,
+          die JPG gar nicht kennt: höhere Farbtiefe, Unterstützung für HDR-Inhalte und die Möglichkeit,
+          mehrere Bilder in einer Datei zu bündeln – so entstehen Serienaufnahmen und Live Photos.
+        </p>
+
+        <h2>Wo HEIC scheitert</h2>
+        <p>
+          Der Vorteil wird zum Problem, sobald die Datei das Apple-Ökosystem verlässt. Die
+          Unterstützung außerhalb davon ist lückenhaft:
+        </p>
+        <ul>
+          <li>
+            <strong>Windows:</strong> Für HEIC ist eine zusätzliche Erweiterung nötig, die nicht in
+            jeder Installation vorhanden ist. Ohne sie bleibt die Datei ein unbekannter Typ, obwohl
+            der Rechner das Foto problemlos darstellen könnte.
+          </li>
+          <li>
+            <strong>Ältere Bildprogramme:</strong> Viele Bildbearbeitungen und Layoutprogramme öffnen
+            HEIC nicht oder erst in neueren Versionen.
+          </li>
+          <li>
+            <strong>Formulare und Portale:</strong> Upload-Felder prüfen häufig auf die Endungen .jpg
+            und .png. Eine HEIC-Datei wird abgelehnt, auch wenn sie technisch einwandfrei ist.
+          </li>
+          <li>
+            <strong>Druckereien:</strong> Als Übergabeformat ist HEIC unüblich; erwartet werden JPG,
+            TIFF oder PDF.
+          </li>
+        </ul>
+        <p>
+          Besonders unangenehm ist die Kombination mit Behördenformularen: Wer ein Foto vom Handy
+          direkt hochladen will, bekommt eine Fehlermeldung, die nicht erklärt, dass es am Format
+          liegt. Die Umwandlung in JPG löst das – siehe
+          <a href="/heic-in-jpg/">HEIC in JPG umwandeln</a>.
+        </p>
+
+        <h2>Was iOS beim Teilen ohnehin macht</h2>
+        <p>
+          Apple hat den Fall teilweise abgefangen: Beim Versenden über Mail oder Nachrichten wird ein
+          HEIC-Foto in der Regel automatisch als JPG übertragen, wenn das Zielformat unbekannt ist.
+          Auch über AirDrop zwischen eigenen Geräten bleibt das Original erhalten, weil beide Seiten
+          HEIC verstehen.
+        </p>
+        <p>
+          Verlassen sollte man sich darauf nicht. Die Umwandlung hängt vom Übertragungsweg ab, nicht
+          vom Empfänger: Ein Foto, das über einen Cloud-Speicher oder als Dateianhang weitergegeben
+          wird, bleibt HEIC. Und wer eine Datei in ein Webformular zieht, teilt nicht über Mail,
+          sondern lädt direkt hoch – dort greift keine automatische Umwandlung.
+        </p>
+
+        <h2>Umstellen oder nicht</h2>
+        <p>
+          Die Kameraeinstellung lässt sich ändern: In den iOS-Einstellungen unter „Kamera" gibt es den
+          Punkt „Formate" mit den Optionen „Hohe Effizienz" und „Maximale Kompatibilität". Die
+          Bezeichnungen können je nach iOS-Version leicht abweichen; die Einstellung liegt in diesem
+          Bereich.
+        </p>
+        <p>
+          Die Entscheidung ist eine Abwägung, keine Grundsatzfrage:
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Situation</th>
+                <th>Empfehlung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fotos bleiben auf Apple-Geräten und in der iCloud</td>
+                <td>HEIC behalten – halber Speicherbedarf, mehr Farbtiefe</td>
+              </tr>
+              <tr>
+                <td>Fotos gehen regelmäßig an Windows-PCs oder in Behördenformulare</td>
+                <td>Auf „Maximale Kompatibilität" umstellen, dann entsteht gleich JPG</td>
+              </tr>
+              <tr>
+                <td>Fotos sollen in sozialen Netzen erscheinen</td>
+                <td>HEIC behalten – die Plattformen kodieren ohnehin neu</td>
+              </tr>
+              <tr>
+                <td>Fotos gehen an eine Druckerei</td>
+                <td>Als JPG oder TIFF übergeben, nicht als HEIC</td>
+              </tr>
+              <tr>
+                <td>Fotos sollen langfristig archiviert werden</td>
+                <td>Original behalten; für die Weitergabe eine JPG-Kopie erzeugen</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Der häufigste Fehler ist, pauschal umzustellen, weil ein einziges Formular nicht funktioniert
+          hat. Danach sind alle künftigen Aufnahmen dauerhaft größer, und der Vorteil ist verschenkt.
+          Der zweite häufige Fehler ist der umgekehrte: eine Sammlung von hundert HEIC-Dateien
+          weiterzugeben, ohne zu prüfen, ob der Empfänger sie öffnen kann.
+        </p>
+
+        <h2>Was beim Umwandeln verloren geht</h2>
+        <p>
+          HEIC und JPG sind beide verlustbehaftet. Beim Umwandeln wird ein zweites Mal komprimiert,
+          was bei hoher Qualitätsstufe kaum sichtbar ist, aber messbar bleibt. Zwei Dinge verschwinden
+          darüber hinaus vollständig:
+        </p>
+        <ul>
+          <li>
+            <strong>Die Bewegung von Live Photos:</strong> Übrig bleibt das Standbild. Wer die kurze
+            Sequenz behalten will, muss sie separat exportieren.
+          </li>
+          <li>
+            <strong>Die höhere Farbtiefe:</strong> JPG speichert mit 8 Bit pro Kanal. Der zusätzliche
+            Farbumfang von HEIC passt nicht hinein und wird auf den Standardbereich reduziert.
+          </li>
+        </ul>
+        <p>
+          Für ein Foto im Netz oder in einem Formular ist beides ohne Belang. Für die Nachbearbeitung
+          ist es ein Argument, das Original zu behalten und nur die Weitergabe zu konvertieren.
+        </p>
+
+        <h2>Warum HEIC nicht einfach „das bessere JPG" ist</h2>
+        <p>
+          Die Effizienz von HEVC ist unbestritten, aber ein Format lebt von seiner Unterstützung.
+          JPG ist 1992 entstanden und wird von praktisch jedem Gerät gelesen, das einen Bildschirm hat
+          – dieser Vorsprung lässt sich technisch nicht aufholen. Deshalb hat sich HEIC außerhalb von
+          Apple auch nach Jahren nicht durchgesetzt, während WebP im Web zum Standard wurde und AVIF
+          in den Browsern ankommt.
+        </p>
+        <p>
+          Für die Praxis heißt das: HEIC ist eine gute Wahl für Aufnahmen, die im Apple-Umfeld bleiben,
+          und eine schlechte für Dateien, die verschickt werden. Welche Rolle die Formate sonst
+          spielen, steht im Ratgeber
+          <a href="/ratgeber/bildformate-im-vergleich/">Bildformate im Vergleich</a>.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

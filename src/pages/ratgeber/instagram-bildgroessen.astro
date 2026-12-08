@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'Instagram-Bildgrößen', href: '/ratgeber/instagram-bildgroessen/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Welche Maße hat ein Instagram-Beitrag?',
+    a: 'Quadratisch: 1080 × 1080 Pixel. Hochformat: 1080 × 1350 Pixel, das entspricht dem Verhältnis 4:5 und füllt im Feed mehr Fläche. Für Story und Reel gilt 1080 × 1920 Pixel im Verhältnis 9:16.'
+  },
+  {
+    q: 'Warum soll ich nicht einfach das Originalfoto hochladen?',
+    a: 'Weil Instagram die Datei ohnehin auf etwa 1080 Pixel Breite reduziert und dabei neu komprimiert. Ein 4000-Pixel-Foto bringt also keinen Zugewinn, kostet aber Upload-Zeit. Der umgekehrte Fall ist problematisch: Ein zu kleines Bild wird hochskaliert und wirkt weich.'
+  },
+  {
+    q: 'Wird mein Bild durch den Upload schlechter?',
+    a: 'Ja, jede Plattform kodiert neu. Bei einem gut vorbereiteten Bild mit 1080 Pixeln Breite und moderater Eigenkompression fällt der zweite Durchgang kaum auf. Ein Bild, das bereits stark komprimiert wurde, verliert dagegen sichtbar.'
+  },
+  {
+    q: 'Was ist der sichere Bereich bei Storys?',
+    a: 'Die oberen und unteren Ränder werden von Bedienelementen überlagert – Text dort ist nicht dauerhaft lesbar. Als Faustregel sollten etwa 250 Pixel oben und unten frei bleiben.'
+  },
+  {
+    q: 'Ändern sich diese Werte?',
+    a: 'Die Grundmaße sind seit Jahren stabil, aber Plattformen passen Details an. Verbindlich ist immer die Vorschau in der App kurz vor dem Posten; die Werte hier sind der Ausgangspunkt, nicht das letzte Wort.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'Instagram-Bildgrößen: die Maße für Beitrag, Hochformat, Story und Reel',
+    description:
+      'Welche Pixelmaße Instagram für die einzelnen Formate verwendet, warum die Plattform ohnehin neu komprimiert und wie man Bilder vorbereitet, ohne Qualität zu verschenken.',
+    path: '/ratgeber/instagram-bildgroessen/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Instagram-Bildgrößen – Maße für Beitrag, Story und Reel"
+  description="1080 × 1080 für den Beitrag, 1080 × 1350 für Hochformat, 1080 × 1920 für Story und Reel – mit der Erklärung, warum größere Uploads nichts bringen."
+  path="/ratgeber/instagram-bildgroessen/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>Instagram-Bildgrößen</h1>
+        <p class="lead">
+          Instagram bietet mehrere Bildformate, und jedes hat ein eigenes Seitenverhältnis. Wer die
+          Maße kennt, vermeidet zwei Dinge: dass das Motiv an den Rändern abgeschnitten wird und dass
+          das Bild durch unnötiges Skalieren weich aussieht.
+        </p>
+
+        <h2>Die Maße im Überblick</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Pixel</th>
+                <th>Verhältnis</th>
+                <th>Wofür</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Beitrag quadratisch</td>
+                <td>1080 × 1080</td>
+                <td>1:1</td>
+                <td>Klassischer Feed-Post, sicher bei jedem Motiv</td>
+              </tr>
+              <tr>
+                <td>Beitrag hochformat</td>
+                <td>1080 × 1350</td>
+                <td>4:5</td>
+                <td>Mehr Fläche im Feed, wirkt auf dem Handy präsenter</td>
+              </tr>
+              <tr>
+                <td>Story / Reel</td>
+                <td>1080 × 1920</td>
+                <td>9:16</td>
+                <td>Vollbild, mit überlagerten Bedienelementen</td>
+              </tr>
+              <tr>
+                <td>Profilbild</td>
+                <td>320 × 320 (Anzeige)</td>
+                <td>1:1</td>
+                <td>Wird rund dargestellt, größere Dateien werden reduziert</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Warum 1080 und nicht 1000 oder 1200: Die Zahl ergibt sich aus dem Verhältnis zwischen
+          logischer Breite und der Pixeldichte moderner Handys. Instagram legt Bilder auf diese Breite
+          aus, um auf hochauflösenden Displays scharf zu wirken. Wer genau diese Breite liefert,
+          vermeidet sowohl Vergrößerung als auch unnötige Verkleinerung.
+        </p>
+
+        <h2>Warum Hochformat mehr bringt als quadratisch</h2>
+        <p>
+          Ein 4:5-Bild belegt im Feed etwa ein Viertel mehr Höhe als ein quadratisches bei gleicher
+          Breite. Das ist keine Feinheit der Bildsprache, sondern Fläche, die ein Motiv einnehmen
+          kann – und Fläche entscheidet darüber, wie viel Aufmerksamkeit ein Beitrag bekommt, bevor
+          jemand weiterscrollt.
+        </p>
+        <p>
+          Der Preis dafür ist ein Beschnitt: Wer ein Querformatfoto in 4:5 bringt, verliert links und
+          rechts Bildinhalt. Bei Porträts und Produktaufnahmen fällt das meist nicht auf, bei Gruppen
+          und Landschaften sehr. Die Entscheidung sollte deshalb am Motiv getroffen werden, nicht am
+          Wunsch nach maximaler Fläche.
+        </p>
+
+        <h2>Die Kompression passiert ohnehin</h2>
+        <p>
+          Ein verbreiteter Irrtum: „Wenn ich ein sehr großes Bild hochlade, bleibt mehr Qualität
+          übrig." Das stimmt nicht. Instagram reduziert jede Datei auf seine Ausgabegröße und kodiert
+          sie neu. Ob man 1080 oder 4000 Pixel hochlädt, ändert am Ergebnis nichts – es kostet nur
+          Upload-Zeit und Datenvolumen.
+        </p>
+        <p>
+          Der umgekehrte Fall ist der problematische: Ein Bild, das kleiner als 1080 Pixel ist, wird
+          hochskaliert. Dabei entstehen keine Details, es werden nur Zwischenwerte eingerechnet – das
+          Ergebnis wirkt weich. Wenn das Ausgangsmaterial zu klein ist, lässt sich das nicht mehr
+          reparieren; die einzige saubere Lösung ist, das Bild in ausreichender Größe zu haben.
+        </p>
+        <p>
+          Für die Vorbereitung heißt das: Auf 1080 Pixel Breite bringen, Seitenverhältnis passend
+          wählen, und die eigene Kompression moderat halten – nicht auf ein Minimum drücken. Ein Bild,
+          das bereits stark komprimiert ist, verliert beim zweiten Durchgang sichtbar mehr als eines,
+          das mit hoher Qualität angeliefert wurde.
+        </p>
+
+        <h2>Warum das Verhältnis wichtiger ist als die Pixelzahl</h2>
+        <p>
+          Die Pixelzahl ist schnell angepasst, das Seitenverhältnis ist die eigentliche Entscheidung.
+          Instagram akzeptiert nur bestimmte Verhältnisse; alles andere wird beschnitten oder mit
+          Randflächen gefüllt, und beides sieht nach Zufall aus.
+        </p>
+        <p>
+          Der Weg ist deshalb: erst den Ausschnitt auf 1:1 oder 4:5 festlegen, dann auf 1080 Pixel
+          Breite skalieren. Wer zuerst skaliert und dann zuschneidet, hat zweimal gerechnet und
+          möglicherweise eine weiche Kante im Ergebnis. Das Zuschneiden mit vorgegebenem Verhältnis
+          erledigt <a href="/instagram-bild-zuschneiden/">Instagram-Bild zuschneiden</a>.
+        </p>
+
+        <h2>Der sichere Bereich bei Story und Reel</h2>
+        <p>
+          Im Vollbildformat überlagern Bedienelemente das Bild: oben die Fortschrittsanzeige und das
+          Profil, unten Reaktionen und Texteingabe. Was dort steht, verschwindet teilweise hinter
+          diesen Elementen.
+        </p>
+        <p>
+          Als Faustregel sollten oben und unten jeweils etwa 250 Pixel frei bleiben – knapp ein
+          Viertel der Gesamthöhe. Der mittlere Bereich von rund 1400 Pixeln Höhe ist sicher. Wichtige
+          Inhalte – Gesichter, Produkte, Schriftzüge – gehören dorthin, nicht an den Rand. Die
+          Vorschau in der App zeigt die Überlagerungen, und sie ist die verlässlichere Prüfung als
+          jede Tabelle.
+        </p>
+
+        <h2>Was sich ändern kann</h2>
+        <p>
+          Die hier genannten Grundmaße sind seit Jahren stabil. Plattformen passen aber Details an –
+          maximale Dateigröße, erlaubte Verhältnisse im Werbeanzeigenbereich, Beschnitt in der
+          Vorschau. Verbindlich ist deshalb immer die Vorschau direkt vor dem Veröffentlichen.
+        </p>
+        <p>
+          Wer die Maße für weitere Plattformen braucht, findet sie in der
+          <a href="/bildgroessen-tabelle/">Bildgrößen-Tabelle</a>. Hintergründe zu Formaten und
+          Kompression stehen im Ratgeber
+          <a href="/ratgeber/bildformate-im-vergleich/">Bildformate im Vergleich</a>, und warum
+          wiederholtes Komprimieren Qualität kostet, erklärt
+          <a href="/ratgeber/bild-komprimieren-ohne-qualitaetsverlust/">Komprimieren ohne
+          Qualitätsverlust</a>.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

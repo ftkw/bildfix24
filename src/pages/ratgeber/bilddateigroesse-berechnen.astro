@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'Dateigröße berechnen', href: '/ratgeber/bilddateigroesse-berechnen/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Wie berechne ich die unkomprimierte Größe eines Bildes?',
+    a: 'Breite × Höhe × Bytes pro Pixel. Bei einem Foto mit 8 Bit pro Farbkanal und drei Kanälen sind das 3 Bytes pro Pixel: 4000 × 3000 Pixel ergeben 36 Millionen Bytes, also rund 36 MB. Das ist die Größe, bevor eine Kompression stattfindet.'
+  },
+  {
+    q: 'Warum ist meine Datei größer als diese Rechnung?',
+    a: 'Dann enthält sie mehr als 8 Bit pro Kanal (etwa 16 Bit bei Bearbeitungsformaten wie TIFF), einen Alphakanal oder umfangreiche Metadaten. Bei 16 Bit pro Kanal verdoppelt sich die Rechnung auf sechs Bytes pro Pixel.'
+  },
+  {
+    q: 'Warum sind zwei Bilder mit gleichen Maßen unterschiedlich groß?',
+    a: 'Weil Kompression davon abhängt, wie viel Redundanz im Motiv steckt. Ein gleichmäßiger Himmel lässt sich stark zusammenfassen, ein Blätterdach mit feinen Strukturen kaum. Dieselben Pixelmaße können deshalb um den Faktor zehn auseinanderliegen.'
+  },
+  {
+    q: 'Kann ich die endgültige Größe vorher genau vorhersagen?',
+    a: 'Nein, nur die Größenordnung. Die genaue Zahl ergibt sich erst beim Kodieren, weil sie vom Motiv und von der Qualitätsstufe abhängt. Deshalb zeigt das Werkzeug die tatsächliche Größe an, statt vorher einen Wert zu versprechen.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'Wie eine Bilddateigröße entsteht',
+    description:
+      'Die Rechnung hinter der Dateigröße, warum gleiche Pixelmaße zu zehnfach unterschiedlichen Dateien führen und wie man die Größe vorher abschätzt.',
+    path: '/ratgeber/bilddateigroesse-berechnen/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bilddateigröße berechnen – die Rechnung dahinter"
+  description="Warum ein Bild mit 4000 × 3000 Pixeln 36 MB roh und 900 KB als JPG groß ist, und warum gleiche Maße zu zehnfach unterschiedlichen Dateien führen."
+  path="/ratgeber/bilddateigroesse-berechnen/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>Wie eine Bilddateigröße entsteht</h1>
+        <p class="lead">
+          Zwei Bilder mit identischen Maßen können zehnmal unterschiedlich groß sein. Der Grund ist
+          keine Einstellung, die jemand vergessen hat, sondern eine Eigenschaft des Motivs. Wer die
+          Rechnung dahinter kennt, kann Größen vorher abschätzen statt nachträglich zu staunen.
+        </p>
+
+        <h2>Die Rechnung vor jeder Kompression</h2>
+        <p>
+          Ein Bild besteht aus Pixeln, und jeder Pixel trägt Farbwerte. Bei einem gewöhnlichen Foto
+          sind das drei Kanäle – Rot, Grün, Blau – mit je 8 Bit, also 3 Bytes pro Pixel. Damit lässt
+          sich die Rohgröße direkt ausrechnen:
+        </p>
+        <p>
+          <strong>Bytes = Breite × Höhe × Bytes pro Pixel</strong>
+        </p>
+        <p>
+          Ein Handyfoto mit 4000 × 3000 Pixeln ergibt 12 Millionen Pixel, mal 3 Bytes, also
+          36.000.000 Bytes – rund 36 Megabyte. Das ist die Größe, die das Bild im Arbeitsspeicher
+          belegt, bevor irgendein Format ins Spiel kommt.
+        </p>
+        <p>
+          Die Faktoren, die diese Zahl verändern:
+        </p>
+        <ul>
+          <li>
+            <strong>16 Bit pro Kanal</strong> statt 8: verdoppelt die Rohgröße auf 6 Bytes pro Pixel.
+            Üblich bei Bearbeitungsformaten wie TIFF und bei RAW.
+          </li>
+          <li>
+            <strong>Alphakanal:</strong> ein viertes Byte pro Pixel, nötig für Transparenz.
+          </li>
+          <li>
+            <strong>Metadaten:</strong> kommen oben drauf, typischerweise einige Kilobyte bis wenige
+            hundert Kilobyte.
+          </li>
+        </ul>
+
+        <h2>Der Sprung von 36 MB auf 900 KB</h2>
+        <p>
+          Zwischen Rohgröße und Datei liegt die Kompression. Bei JPG beträgt sie bei Fotos
+          typischerweise den Faktor 10 bis 40 – das ist der Grund, warum eine 36-MB-Rohdatei als
+          JPG mit 90 Prozent Qualität oft unter einem Megabyte landet.
+        </p>
+        <p>
+          Ein gemessenes Beispiel aus diesem Projekt, damit die Größenordnung konkret wird:
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Motiv</th>
+                <th>Pixel</th>
+                <th>Rohgröße (RGB, 8 Bit)</th>
+                <th>Als PNG</th>
+                <th>Als JPG 92 %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Foto</td>
+                <td>2400 × 1600</td>
+                <td>11,5 MB</td>
+                <td>6.966 KB</td>
+                <td>916 KB</td>
+              </tr>
+              <tr>
+                <td>Screenshot mit Text</td>
+                <td>2900 × 1630</td>
+                <td>14,2 MB</td>
+                <td>1.688 KB</td>
+                <td>323 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Interessant ist weniger die absolute Zahl als das Verhältnis: Beim Foto ist PNG auf etwa
+          60 Prozent der Rohgröße geschrumpft, beim Screenshot auf 12 Prozent. Dieselbe verlustfreie
+          Kompression, zwei völlig verschiedene Ergebnisse – und der Unterschied liegt allein im Motiv.
+        </p>
+
+        <h2>Warum das Motiv entscheidet</h2>
+        <p>
+          Kompression ist im Kern die Suche nach Wiederholungen. Wo dieselbe Information mehrfach
+          vorkommt, lässt sie sich kurz beschreiben; wo jeder Pixel anders ist, bleibt wenig zu sparen.
+        </p>
+        <ul>
+          <li>
+            <strong>Viel Redundanz:</strong> Himmel, Wasser, einfarbige Hintergründe, Screenshots von
+            Text auf weißem Grund, technische Zeichnungen. Hier sind hohe Kompressionsraten möglich.
+          </li>
+          <li>
+            <strong>Wenig Redundanz:</strong> Laubwerk, Gras, Fell, Stoffmuster, Konfetti, Rauschen.
+            Hier hat jeder Pixel einen eigenen Wert, und die Datei bleibt groß.
+          </li>
+        </ul>
+        <p>
+          Deshalb ist die Frage „wie groß wird eine 2000 × 1500-Datei?" ohne das Motiv nicht
+          beantwortbar. Zwei Bilder mit diesen Maßen können 300 KB und 3 MB groß sein, ohne dass eines
+          davon falsch gespeichert wurde.
+        </p>
+        <p>
+          Bei JPG kommt ein zweiter Effekt hinzu: Das Verfahren verwirft gezielt feine Details, die
+          das Auge schlecht auflöst. Bei ruhigen Motiven fällt das kaum auf, bei texturierten Motiven
+          sehr – dort sieht man die typischen Blockartefakte zuerst.
+        </p>
+
+        <h2>Größenordnungen für die Praxis</h2>
+        <p>
+          Statt eine Formel auf ein Motiv anzuwenden, das man nicht kennt, hilft eine Einordnung. Die
+          folgenden Bereiche sind Erfahrungswerte für JPG bei 85 bis 92 Prozent Qualität:
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Pixelmaße</th>
+                <th>Typische JPG-Größe</th>
+                <th>Reicht für</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>800 × 600</td>
+                <td>60 – 150 KB</td>
+                <td>Vorschaubild, Kleinanzeige, E-Mail-Vorschau</td>
+              </tr>
+              <tr>
+                <td>1200 × 800</td>
+                <td>150 – 400 KB</td>
+                <td>Webseite, Blogbeitrag, Formular mit 500-KB-Grenze</td>
+              </tr>
+              <tr>
+                <td>2400 × 1600</td>
+                <td>500 KB – 1,5 MB</td>
+                <td>Ausdruck bis 20 × 13 cm, Bildschirm in voller Größe</td>
+              </tr>
+              <tr>
+                <td>4000 × 3000</td>
+                <td>2 – 6 MB</td>
+                <td>Ausdruck bis A4, Archiv, Nachbearbeitung</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Die Bereiche sind bewusst breit. Eine enge Angabe wäre bei texturierten Motiven falsch, und
+          genau die sind häufig – Blumen, Wald, Stoff, Lebensmittel.
+        </p>
+
+        <h2>Warum Vorhersagen nicht funktionieren</h2>
+        <p>
+          Die endgültige Größe entsteht beim Kodieren, und der Encoder entscheidet motivabhängig, wie
+          viel er zusammenfassen kann. Eine Vorhersage müsste das Motiv analysieren, bevor es
+          komprimiert wurde. Deshalb zeigen seriöse Werkzeuge die tatsächliche Größe nach der
+          Umwandlung an, statt vorher einen Wert zu nennen.
+        </p>
+        <p>
+          Praktisch heißt das: Der Weg ist nicht „Größe berechnen, dann einstellen", sondern
+          „einstellen, Ergebnis ablesen, gegebenenfalls nachjustieren". Bei einer festen Vorgabe wie
+          „unter 1 MB" ist die Zielgrößen-Funktion im
+          <a href="/bild-komprimieren/">Kompressionswerkzeug</a> der schnellere Weg als jedes
+          Rechnen – sie probiert Qualitätsstufen durch, bis die Grenze eingehalten wird.
+        </p>
+
+        <h2>Wo die Grenzen liegen</h2>
+        <p>
+          Wer wissen will, welche Größe für welchen Verwendungszweck üblich ist – Formular, Social
+          Media, Druck – findet die Zusammenstellung in der
+          <a href="/bildgroessen-tabelle/">Bildgrößen-Tabelle</a>. Für konkrete Obergrenzen gibt es
+          eigene Anleitungen, etwa
+          <a href="/bild-auf-1-mb-verkleinern/">Bild auf 1 MB verkleinern</a> und
+          <a href="/bild-auf-500-kb-verkleinern/">Bild auf 500 KB verkleinern</a>.
+        </p>
+        <p>
+          Wenn es nicht um Größe, sondern um unveränderte Qualität geht, ist der Ratgeber
+          <a href="/ratgeber/bild-komprimieren-ohne-qualitaetsverlust/">Komprimieren ohne
+          Qualitätsverlust</a> die passende Fortsetzung.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

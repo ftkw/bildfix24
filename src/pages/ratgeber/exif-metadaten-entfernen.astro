@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'EXIF-Metadaten entfernen', href: '/ratgeber/exif-metadaten-entfernen/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Was steht in den EXIF-Daten eines Fotos?',
+    a: 'Typischerweise Kameramodell und Objektiv, Belichtungszeit, Blende, ISO-Wert, Aufnahmedatum mit Uhrzeit, oft die Geokoordinaten, die Ausrichtung des Bildes und je nach Gerät die Seriennummer. Dazu kommen Felder für Software und manchmal ein eingebettetes Vorschaubild.'
+  },
+  {
+    q: 'Sind die Daten wirklich gefährlich?',
+    a: 'Die Geokoordinaten können den Aufnahmeort auf wenige Meter genau festlegen – bei Fotos aus dem eigenen Zuhause also die Adresse. Seriennummer und Zeitstempel erlauben es außerdem, Bilder verschiedener Veröffentlichungen derselben Person zuzuordnen.'
+  },
+  {
+    q: 'Werden die Daten beim Hochladen automatisch entfernt?',
+    a: 'Bei den meisten großen Plattformen ja, aber nicht bei allen und nicht bei jeder Übertragungsart. Ein Foto als E-Mail-Anhang oder über einen Cloud-Speicher behält sie in der Regel. Verlassen sollte man sich auf nichts, was man nicht selbst geprüft hat.'
+  },
+  {
+    q: 'Warum steht mein Foto nach dem Bearbeiten auf dem Kopf?',
+    a: 'Weil in den EXIF-Daten ein Feld für die Ausrichtung steckt. Wird es entfernt, ohne die Pixel entsprechend zu drehen, erscheint das Bild falsch herum. Gute Werkzeuge drehen die Pixel beim Neu-Speichern mit, schlechte entfernen nur das Feld.'
+  },
+  {
+    q: 'Verliere ich beim Entfernen meine Urheberangabe?',
+    a: 'Ja, wenn sie in den Metadaten steht – etwa im Copyright-Feld von IPTC. Wer auf diesen Nachweis angewiesen ist, sollte ihn sichtbar ins Bild setzen oder die Originaldatei behalten.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'EXIF-Metadaten entfernen: was mitgespeichert wird und was davon riskant ist',
+    description:
+      'Welche Angaben in einem Foto stecken, warum Geokoordinaten ein Problem sind, wo sie beim Teilen tatsächlich verschwinden und worauf beim Entfernen zu achten ist.',
+    path: '/ratgeber/exif-metadaten-entfernen/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="EXIF-Metadaten entfernen – was im Foto mitgespeichert wird"
+  description="Geokoordinaten, Kameramodell, Seriennummer: Was in EXIF-Daten steckt, warum das riskant ist und wo diese Angaben beim Teilen verschwinden."
+  path="/ratgeber/exif-metadaten-entfernen/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>EXIF-Metadaten entfernen</h1>
+        <p class="lead">
+          Eine Bilddatei enthält mehr als das Bild. Kamera, Zeitpunkt, Belichtung und häufig der
+          genaue Aufnahmeort reisen mit – sichtbar nur für Programme, die danach fragen. Wer Fotos
+          veröffentlicht, sollte wissen, was er mitgibt.
+        </p>
+
+        <h2>Was in einem Foto mitgespeichert wird</h2>
+        <p>
+          EXIF (Exchangeable Image File Format) ist ein Standard, um Aufnahmedaten neben den
+          Bildpunkten abzulegen. Eine gewöhnliche Handyfoto-Datei enthält typischerweise:
+        </p>
+        <ul>
+          <li>
+            <strong>Gerät:</strong> Hersteller, Modell, teils die Seriennummer und die verwendete
+            Software-Version.
+          </li>
+          <li>
+            <strong>Aufnahme:</strong> Datum und Uhrzeit, Belichtungszeit, Blende, ISO-Wert, ob der
+            Blitz ausgelöst wurde, und bei vielen Geräten die Brennweite.
+          </li>
+          <li>
+            <strong>Ort:</strong> Geokoordinaten als Längen- und Breitengrad, oft mit Höhenangabe.
+            Diese Felder füllt das Gerät automatisch, sofern die Ortung aktiviert ist.
+          </li>
+          <li>
+            <strong>Ausrichtung:</strong> ein Feld, das angibt, um wie viel Grad das Bild beim
+            Anzeigen gedreht werden muss.
+          </li>
+          <li>
+            <strong>Sonstiges:</strong> ein eingebettetes Vorschaubild, manchmal ein Farbprofil und
+            Felder für Bearbeitungshistorie.
+          </li>
+        </ul>
+        <p>
+          Dazu kommt eine zweite Gruppe, IPTC genannt, die vor allem für redaktionelle Zwecke gedacht
+          ist: Urheber, Copyright-Vermerk, Bildunterschrift und Stichwörter. Sie entsteht nicht
+          automatisch, sondern wird von Bildverwaltungen oder von Hand gesetzt.
+        </p>
+
+        <h2>Was daran tatsächlich riskant ist</h2>
+        <p>
+          Nicht jedes Feld ist ein Problem. Kameramodell und Belichtungszeit sind für die meisten
+          Veröffentlichungen harmlos. Zwei Angaben sind es nicht:
+        </p>
+        <h3>Die Geokoordinaten</h3>
+        <p>
+          Ein Handy schreibt den Aufnahmeort auf wenige Meter genau in die Datei. Bei einem Foto aus
+          der Wohnung ist das die eigene Adresse, bei einem gebrauchten Gegenstand, den man zum
+          Verkauf fotografiert, ebenfalls. Genau dieser Fall ist der häufigste: Anzeigen mit
+          Handyfotos aus dem Kinderzimmer oder vom Wohnzimmertisch, bei denen die Koordinaten
+          unverändert mitgehen.
+        </p>
+        <h3>Zeitpunkt und Geräteerkennung</h3>
+        <p>
+          Für sich genommen harmlos, in der Summe aber aussagekräftig: Aufnahmezeiten zeigen
+          Tagesabläufe, und eine Geräteseriennummer verbindet Bilder aus verschiedenen
+          Veröffentlichungen miteinander. Wer unter einem Pseudonym schreibt, sollte das wissen.
+        </p>
+
+        <h2>Wo die Daten verschwinden – und wo nicht</h2>
+        <p>
+          Hier hilft kein Nachschlagewerk, weil sich das Verhalten der Dienste ändert. Belastbar ist
+          eine Unterscheidung nach Übertragungsweg:
+        </p>
+        <ul>
+          <li>
+            <strong>Plattformen, die das Bild neu kodieren:</strong> Sie speichern in der Regel ohne
+            die ursprünglichen EXIF-Felder, weil die Datei durch ihre eigene Verarbeitung läuft. Das
+            gilt für die meisten großen sozialen Netze und Messenger – aber nicht für jede Funktion
+            und nicht für jeden Anhang, der als „Datei" statt als „Foto" verschickt wird.
+          </li>
+          <li>
+            <strong>E-Mail-Anhang:</strong> Was als Datei verschickt wird, kommt als Datei an, samt
+            aller Felder. Der Anhang ist kein Bild in einem Netzwerk, sondern ein Paket.
+          </li>
+          <li>
+            <strong>Cloud-Speicher und Freigabe-Links:</strong> Hier wird die Originaldatei
+            weitergegeben. Wer einen Link auf ein Album teilt, teilt die Dateien, nicht eine Ansicht.
+          </li>
+          <li>
+            <strong>Werkzeuge, die das Bild im Browser neu zeichnen:</strong> Beim Zeichnen in ein
+            Canvas und erneuten Ausgeben entsteht eine neue Datei, die nur Bildpunkte enthält. Alle
+            EXIF- und IPTC-Felder fehlen danach.
+          </li>
+        </ul>
+        <p>
+          Wer sicher sein will, macht die Gegenprobe: Datei an eine zweite Person schicken und dort
+          die Bildinformationen ansehen. Das ist in einer Minute erledigt und verlässlicher als jede
+          Annahme über einen Dienst.
+        </p>
+
+        <h2>Der Stolperstein: Ausrichtung</h2>
+        <p>
+          Ein Detail führt beim Entfernen regelmäßig zu Ärger. Viele Kameras speichern das Bild in
+          einer festen Ausrichtung und vermerken im EXIF-Feld „Orientation", wie es gedreht werden
+          muss. Wird dieses Feld entfernt, ohne die Pixel entsprechend zu drehen, erscheint das Foto
+          um 90 Grad gekippt – typischerweise bei Aufnahmen im Hochformat.
+        </p>
+        <p>
+          Gute Werkzeuge lösen das, indem sie das Bild beim Neu-Speichern tatsächlich drehen und dann
+          ein neutrales Ausrichtungsfeld schreiben. Schlechte löschen nur die Metadaten. Wenn ein
+          Werkzeug nach dem Entfernen Hochformat-Fotos kopfstehen lässt, ist das ein Fehler des
+          Werkzeugs und kein Grund, auf den Schutz zu verzichten – man sollte nur ein anderes
+          verwenden.
+        </p>
+
+        <h2>Wie man es praktisch macht</h2>
+        <ol>
+          <li>
+            <strong>Vor dem Fotografieren:</strong> Wenn der Ort nicht gebraucht wird, die Ortung für
+            die Kamera-App abschalten. Das ist die wirksamste Maßnahme, weil die Daten dann gar nicht
+            erst entstehen.
+          </li>
+          <li>
+            <strong>Vor dem Veröffentlichen:</strong> Das Bild durch ein Werkzeug schicken, das es neu
+            kodiert – beim Umwandeln in ein anderes Format oder beim Verkleinern passiert das
+            zwangsläufig. Eine Umwandlung von WebP in PNG entfernt die Felder ebenso wie jede andere,
+            wie im Ratgeber <a href="/bild-konvertieren/webp-in-png/">WebP in PNG</a> beschrieben.
+          </li>
+          <li>
+            <strong>Wenn die Felder erhalten bleiben sollen:</strong> Bewusst eine Kopie behalten, in
+            der die Daten stecken – für das eigene Archiv – und nur die veröffentlichte Fassung
+            bereinigen.
+          </li>
+          <li>
+            <strong>Wenn der Urhebervermerk wichtig ist:</strong> Sichtbar ins Bild setzen statt in
+            die Metadaten. Ein Vermerk in EXIF überlebt die erste Plattform nicht, ein Wasserzeichen
+            schon – siehe <a href="/wasserzeichen-hinzufuegen/">Wasserzeichen hinzufügen</a>.
+          </li>
+        </ol>
+
+        <h2>Was man dabei verliert</h2>
+        <p>
+          Entfernen heißt entfernen: Aufnahmedatum, Belichtungswerte und Farbprofil sind danach weg.
+          Für die meisten Veröffentlichungen ist das ohne Bedeutung. Wer Fotos archiviert, sollte
+          deshalb die Originaldatei behalten und nur die Fassung fürs Netz bereinigen – sonst ist
+          später nicht mehr nachvollziehbar, wann und womit ein Bild entstanden ist.
+        </p>
+        <p>
+          Der größere Zusammenhang – welche Schutzmaßnahmen bei Bildern etwas bringen und welche nur
+          nach Sicherheit aussehen – steht im Themenbereich
+          <a href="/bildschutz/">Bildschutz</a>.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

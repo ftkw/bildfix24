@@ -11,6 +11,7 @@ const [brandName, brandTld] = SITE.domain ? SITE.domain.split(/\.(?=[^.]+$)/) : 
 
 const links = [
   { href: '/werkzeuge/', label: 'Werkzeuge' },
+  { href: '/ratgeber/', label: 'Ratgeber' },
   { href: '/bildschutz/', label: 'Bildschutz' },
   { href: '/ueber-uns/', label: 'Über uns' }
 ];
@@ -38,6 +39,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     <summary><Icon name="menu" size={18} /> Menü</summary>
     <div class="mobile-nav__list">
       <a href="/werkzeuge/">Alle Werkzeuge</a>
+      <a href="/ratgeber/">Ratgeber</a>
       <a href="/bild-zuschneiden/">Zuschneiden</a>
       <a href="/bild-komprimieren/">Komprimieren</a>
       <a href="/bildgroesse-aendern/">Größe ändern</a>

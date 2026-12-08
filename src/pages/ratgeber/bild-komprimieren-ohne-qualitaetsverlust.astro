@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'Ohne Qualitätsverlust', href: '/ratgeber/bild-komprimieren-ohne-qualitaetsverlust/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Kann man ein JPG wirklich verlustfrei komprimieren?',
+    a: 'Mathematisch nein. JPG speichert bereits komprimiert, und was einmal verworfen wurde, lässt sich nicht zurückholen. Verlustfrei geht nur, wenn die Quelle ein verlustfreies Format ist (PNG, TIFF) oder wenn man nur die Begleitdaten entfernt, ohne die Bilddaten neu zu kodieren.'
+  },
+  {
+    q: 'Warum sieht das Ergebnis trotzdem gleich aus?',
+    a: 'Weil das Auge feine Unterschiede in detailreichen Bereichen nicht auflöst. Eine gut gewählte Kompression verwirft Information, die auf dem Zielgerät ohnehin nicht sichtbar wäre. „Kein sichtbarer Unterschied" und „verlustfrei" sind deshalb zwei verschiedene Zusagen.'
+  },
+  {
+    q: 'Was bringt am meisten?',
+    a: 'Die Pixelmaße auf den tatsächlichen Bedarf zu bringen. Ein Bild, das nur in 800 Pixeln Breite angezeigt wird, braucht keine 4000 – dieser Schritt spart meist mehr als jede Änderung an der Qualitätsstufe, und er ist der einzige, bei dem garantiert nichts an sichtbarer Schärfe verloren geht.'
+  },
+  {
+    q: 'Wie viel bringen Metadaten?',
+    a: 'Bei Handyfotos typischerweise 5 bis 15 Prozent der Dateigröße, abhängig davon, wie viele Felder die Kamera gefüllt hat. Ein eingebettetes Vorschaubild und die Aufnahmeorte summieren sich. Bei Bildern aus Bildbearbeitungen ist der Anteil oft gering.'
+  },
+  {
+    q: 'Ist WebP der bessere Weg?',
+    a: 'Wenn das Bild im Web ausgeliefert wird, meist ja: Bei vergleichbarer Qualitätsstufe fällt die Datei deutlich kleiner aus. Für Anhänge, Formulare und alles, was an fremde Programme geht, bleibt JPG die sichere Wahl.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'Bild komprimieren ohne Qualitätsverlust – was wirklich geht',
+    description:
+      'Warum verlustfreie Kompression bei JPG nicht möglich ist, welche drei Wege trotzdem zu einem optisch unveränderten Bild führen und wie viel sie tatsächlich bringen.',
+    path: '/ratgeber/bild-komprimieren-ohne-qualitaetsverlust/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bild komprimieren ohne Qualitätsverlust – was geht"
+  description="Verlustfreie Kompression bei JPG ist mathematisch unmöglich. Drei Wege führen trotzdem zu einem Bild ohne sichtbaren Unterschied – mit gemessenen Ersparnissen."
+  path="/ratgeber/bild-komprimieren-ohne-qualitaetsverlust/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>Bild komprimieren ohne Qualitätsverlust</h1>
+        <p class="lead">
+          Der Wunsch ist verständlich und lässt sich in den meisten Fällen auch erfüllen – nur nicht
+          so, wie die Formulierung nahelegt. Wer „verlustfrei" mit „unverändert" gleichsetzt, sucht
+          etwas, das es nicht gibt. Wer „kein sichtbarer Unterschied" meint, hat drei brauchbare
+          Wege zur Verfügung.
+        </p>
+
+        <h2>„Verlustfrei“ bedeutet bei Bildern zweierlei</h2>
+        <p>
+          In der Bildverarbeitung gibt es zwei verschiedene Zusagen, die im Alltag oft in einen Satz
+          gepackt werden:
+        </p>
+        <ul>
+          <li>
+            <strong>Mathematisch verlustfrei:</strong> Nach dem Entpacken ist jeder einzelne
+            Pixelwert identisch mit dem Original. Das leisten PNG, TIFF und WebP im verlustfreien
+            Modus – aber nur, wenn die Quelle selbst verlustfrei war.
+          </li>
+          <li>
+            <strong>Optisch verlustfrei:</strong> Es wird Information verworfen, aber nicht so viel,
+            dass sie jemand auf dem Zielgerät sehen könnte. Das ist der realistische Anspruch an
+            JPG.
+          </li>
+        </ul>
+        <p>
+          Der Unterschied ist nicht akademisch. Er entscheidet darüber, ob ein Werkzeug eine Zusage
+          einhalten kann oder nicht. Ein JPG, das auf 60 Prozent Qualität heruntergerechnet wurde,
+          ist für immer verändert – auch wenn man es anschließend in PNG umwandelt. Die verlorene
+          Information ist in der Datei nicht mehr enthalten, und kein Formatwechsel kann sie
+          zurückholen.
+        </p>
+
+        <h2>Warum JPG nie verlustfrei komprimieren kann</h2>
+        <p>
+          JPG arbeitet in Blöcken von 8 × 8 Pixeln. Für jeden Block berechnet der Encoder, welche
+          Mischung aus Wellenmustern den Block am besten beschreibt, und speichert diese Koeffizienten
+          – nicht die Pixel selbst. Anschließend werden die feinen Koeffizienten, die für das Auge
+          kaum ins Gewicht fallen, auf null gerundet und mit einer kürzeren Darstellung abgelegt.
+        </p>
+        <p>
+          Genau dieser Schritt ist die Kompression, und er ist unumkehrbar: Eine Null bleibt eine
+          Null. Beim Öffnen rekonstruiert der Decoder aus den verbliebenen Koeffizienten ein Bild, das
+          dem Original ähnlich sieht, aber nicht identisch ist. Ein zweiter Speichervorgang rechnet
+          auf dieser Rekonstruktion erneut, und deshalb verstärken sich die Verluste mit jedem
+          weiteren Durchgang. Das ist der Grund, warum mehrfaches Bearbeiten und Speichern ein Foto
+          sichtbar verschlechtert, während ein einzelner Durchgang oft unbemerkt bleibt.
+        </p>
+
+        <h2>Drei Wege, die ohne sichtbaren Unterschied funktionieren</h2>
+        <p>
+          In der Reihenfolge, in der sie am meisten bringen – und in der sie angewendet werden
+          sollten, weil jeder folgende Schritt auf dem Ergebnis des vorherigen aufbaut.
+        </p>
+
+        <h3>1. Die Pixelmaße auf den tatsächlichen Bedarf bringen</h3>
+        <p>
+          Das ist der wirksamste Schritt und der einzige, bei dem garantiert nichts an sichtbarer
+          Schärfe verloren geht: Ein Bild, das in einem Formular in 600 Pixeln Breite angezeigt wird,
+          braucht keine 4000. Die überzähligen Pixel werden nie dargestellt – sie kosten nur
+          Dateigröße, Ladezeit und Speicherplatz.
+        </p>
+        <p>
+          Die Faustregel: Kantenlänge in Pixeln × 1,5 bis 2 als Zielwert nehmen, wenn das Bild auf
+          einem hochauflösenden Bildschirm scharf aussehen soll. Für ein Bild, das mit 800 Pixeln
+          Breite angezeigt wird, sind 1200 bis 1600 Pixel richtig. Für den Druck gilt eine andere
+          Rechnung, die auf einer festen Punktdichte beruht – dazu steht mehr im Ratgeber
+          <a href="/ratgeber/dpi-und-pixel/">DPI und Pixel</a>.
+        </p>
+        <p>
+          Wichtig ist die Reihenfolge: erst verkleinern, dann komprimieren. Wer zuerst die
+          Qualitätsstufe senkt und danach verkleinert, hat zweimal Information verworfen, obwohl
+          einmal genügt hätte.
+        </p>
+
+        <h3>2. Ballast entfernen, ohne die Bilddaten anzutasten</h3>
+        <p>
+          In einer Handyfoto-Datei steckt mehr als das Bild: Aufnahmedatum, Kameramodell,
+          Belichtungswerte, oft die Geokoordinaten, ein eingebettetes Vorschaubild und manchmal ein
+          Farbprofil. Diese Begleitdaten können bei Handyfotos 5 bis 15 Prozent der Dateigröße
+          ausmachen, bei Bildern mit vielen Feldern auch mehr.
+        </p>
+        <p>
+          Sie zu entfernen verändert keinen einzigen Bildpunkt. Es ist die einzige Kompression, die
+          bei JPG tatsächlich verlustfrei ist – wohlgemerkt nur im Bezug auf das Bild, nicht auf die
+          Metadaten. Wer auf Aufnahmedaten oder Urhebervermerke angewiesen ist, sollte diesen Schritt
+          bewusst überspringen. Alles zum Thema steht im Ratgeber
+          <a href="/ratgeber/exif-metadaten-entfernen/">EXIF-Metadaten entfernen</a>.
+        </p>
+
+        <h3>3. Bei Grafiken und Screenshots das Format wechseln</h3>
+        <p>
+          Für Bilder mit großen einfarbigen Flächen, Text und klaren Kanten ist JPG grundsätzlich die
+          falsche Wahl – unabhängig von der Qualitätsstufe. Hier bringt ein verlustfreies Format
+          sowohl bessere Kanten als auch, je nach Motiv, kleinere Dateien. Die Mechanik dahinter steht
+          im Ratgeber <a href="/ratgeber/bildformate-im-vergleich/">Bildformate im Vergleich</a>.
+        </p>
+        <p>
+          Der Wechsel lohnt aber nur, wenn die Quelle noch verlustfrei ist. Ein bereits
+          komprimiertes JPG in PNG umzuwandeln macht die Datei größer und die Kanten nicht besser.
+        </p>
+
+        <h2>Gemessene Werte statt Versprechen</h2>
+        <p>
+          Die folgenden Zahlen stammen aus diesem Projekt: zwei echte Dateien, umgewandelt im Browser
+          über die Canvas-API, JPG mit Qualitätsstufe 92, WebP mit 80.
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Motiv</th>
+                <th>PNG (Ausgang)</th>
+                <th>JPG 92 %</th>
+                <th>WebP 80 %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Foto, 2400 × 1600 px</td>
+                <td>6.966 KB</td>
+                <td>916 KB</td>
+                <td>440 KB</td>
+              </tr>
+              <tr>
+                <td>Screenshot mit Text, 2900 × 1630 px</td>
+                <td>1.688 KB</td>
+                <td>323 KB</td>
+                <td>67 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Zwei Beobachtungen dazu. Erstens: Beim Foto ist JPG auf ein Achtel der PNG-Größe
+          geschrumpft, und bei diesem Motiv sieht man den Unterschied tatsächlich kaum – das ist der
+          Fall, für den JPG gebaut wurde. Zweitens: Beim Screenshot ist der Zahlenunterschied noch
+          größer, aber das Ergebnis ist das schlechtere, weil die Schrift ausfranst. Eine kleine Datei
+          ist kein Qualitätsnachweis.
+        </p>
+
+        <h2>Wann es wirklich verlustfrei geht</h2>
+        <p>
+          Drei Fälle, in denen die Zusage wörtlich zutrifft:
+        </p>
+        <ul>
+          <li>
+            <strong>Verlustfreie Quelle, verlustfreies Ziel:</strong> Ein PNG bleibt nach dem
+            Umwandeln in ein verlustfreies WebP Pixel für Pixel identisch. Die Datei wird dabei oft
+            kleiner, weil WebP besser packt – das ist echte verlustfreie Kompression.
+          </li>
+          <li>
+            <strong>Nur Metadaten entfernen:</strong> wie oben beschrieben, ohne Neukodierung der
+            Bilddaten.
+          </li>
+          <li>
+            <strong>Palette reduzieren bei Grafiken:</strong> Ein Bild mit 200 Farben auf 32 Farben
+            zu reduzieren ist verlustfrei, wenn diese 32 Farben alle vorkommenden Töne abdecken. In
+            der Praxis trifft das selten exakt zu, weshalb dieser Weg nur bei technischen Grafiken
+            mit bekanntem Farbvorrat funktioniert.
+          </li>
+        </ul>
+
+        <h2>Die praktische Reihenfolge</h2>
+        <ol>
+          <li>Prüfen, in welcher Größe das Bild tatsächlich angezeigt wird – danach die Pixelmaße wählen.</li>
+          <li>Verkleinern (nicht komprimieren).</li>
+          <li>Erst danach die Qualitätsstufe einstellen, beginnend bei 90 und nur so weit senken, wie es das Größenlimit verlangt.</li>
+          <li>Bei Text, Screenshots und Grafiken auf ein verlustfreies Format wechseln, statt an der Qualität zu drehen.</li>
+          <li>Das Original behalten. Jede weitere Bearbeitung startet besser vom Original als vom bereits komprimierten Ergebnis.</li>
+        </ol>
+        <p>
+          Wer diese Reihenfolge einhält, bekommt in den meisten Fällen eine Datei, die ein Vielfaches
+          kleiner ist und auf dem Zielgerät nicht unterscheidbar aussieht. Das ist das ehrliche
+          Äquivalent zu „ohne Qualitätsverlust" – und es ist erreichbar, während die wörtliche
+          Zusage es nicht ist.
+        </p>
+
+        <h2>Weiterlesen</h2>
+        <p>
+          <a href="/bild-komprimieren/">Bild komprimieren</a> – das Werkzeug mit Zielgrößen-Funktion,
+          das Pixelmaße und Qualität in der richtigen Reihenfolge anpasst.
+          <a href="/ratgeber/bilddateigroesse-berechnen/">Wie eine Dateigröße entsteht</a> erklärt,
+          warum zwei Bilder mit gleichen Maßen unterschiedlich groß ausfallen können.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

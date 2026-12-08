@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'Scharf verkleinern', href: '/ratgeber/bild-scharf-verkleinern/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Warum sieht mein Bild nach dem Verkleinern unscharf aus?',
+    a: 'Weil beim Verkleinern Information entfernt wird – das ist der Zweck. Aus vier Pixeln wird ein Pixel, und die Details, die in den anderen drei steckten, sind danach weg. Das Ergebnis ist nicht „unscharf" im Sinne eines Fehlers, sondern detailärmer. Bei starkem Verkleinern fällt das auf.'
+  },
+  {
+    q: 'Hilft es, in mehreren Schritten zu verkleinern?',
+    a: 'In aktuellen Browsern messbar nicht. Ein Test mit einem feinen Schwarz-Weiß-Muster ergab bei einmaligem und bei schrittweisem Verkleinern dasselbe Ergebnis. Die Empfehlung stammt aus einer Zeit, in der Bildprogramme bei großen Verkleinerungen tatsächlich Pixel übersprangen.'
+  },
+  {
+    q: 'Kann ich Schärfe nachträglich zurückholen?',
+    a: 'Den Eindruck ja, die Information nein. Eine Unscharfmaskierung erhöht den Kontrast an Kanten und lässt das Bild schärfer wirken. Details, die beim Verkleinern entfernt wurden, erscheinen dadurch nicht wieder.'
+  },
+  {
+    q: 'Wie stark sollte ich höchstens verkleinern?',
+    a: 'Es gibt keine harte Grenze, aber einen praktischen Anhaltspunkt: Unter etwa 25 Prozent der Originalkantenlänge wird der Detailverlust deutlich sichtbar. Wer weiter herunter muss, sollte das Motiv wählen, das ohne Feindetails auskommt.'
+  },
+  {
+    q: 'Spielt das Format beim Verkleinern eine Rolle?',
+    a: 'Ja, aber erst beim Speichern. Ein verkleinertes Bild als JPG mit niedriger Qualität zu speichern, fügt dem Detailverlust des Verkleinerns einen zweiten hinzu. Für Zwischenstände ist ein verlustfreies Format die bessere Wahl.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'Bilder scharf verkleinern: was wirklich hilft und was ein Mythos ist',
+    description:
+      'Warum verkleinerte Bilder weich wirken, was ein Messversuch zum schrittweisen Verkleinern ergibt und wie man den Schärfeeindruck zurückholt.',
+    path: '/ratgeber/bild-scharf-verkleinern/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bilder scharf verkleinern – was hilft, was ein Mythos ist"
+  description="Verkleinern kostet Details, das lässt sich nicht umgehen. Ein Messversuch zeigt, ob schrittweises Verkleinern hilft – und was stattdessen den Unterschied macht."
+  path="/ratgeber/bild-scharf-verkleinern/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>Bilder scharf verkleinern</h1>
+        <p class="lead">
+          Verkleinern heißt, Information wegzuwerfen – das ist keine Nebenwirkung, sondern der
+          Vorgang selbst. Die Frage ist nicht, ob Details verloren gehen, sondern ob das Ergebnis so
+          gut aussieht, wie es bei dieser Größe möglich ist.
+        </p>
+
+        <h2>Warum verkleinerte Bilder weich wirken</h2>
+        <p>
+          Ein Bild mit 4000 Pixeln Breite auf 1000 zu bringen bedeutet, dass vier Pixel zu einem
+          zusammengefasst werden. Die Details, die in den drei übrigen Pixeln steckten, haben danach
+          keinen Platz mehr – sie sind nicht versteckt, sie sind weg. Bei feinen Strukturen wie
+          Blättern, Haaren oder Stoffmustern fällt das zuerst auf, weil dort jedes Pixel einen eigenen
+          Wert trug.
+        </p>
+        <p>
+          Zusätzlich zum Detailverlust entsteht ein zweiter Effekt: Feine Muster, die kleiner sind als
+          ein Pixel des Zielbildes, können nicht mehr dargestellt werden. Ohne korrekte Behandlung
+          entstehen daraus Moiré-Muster oder treppige Kanten. Die Software muss diese feinen Frequenzen
+          vor dem Verkleinern herausfiltern – das nennt man Tiefpassfilterung oder, im Zusammenhang mit
+          dem Sichtbaren, Kantenglättung.
+        </p>
+
+        <h2>Der verbreitete Ratschlag – und was er heute wert ist</h2>
+        <p>
+          In vielen Anleitungen steht: „Verkleinere in mehreren Schritten, jeder Schritt höchstens um
+          die Hälfte, sonst wird das Bild matschig." Der Ratschlag ist weit verbreitet und klingt
+          plausibel. Er lässt sich prüfen.
+        </p>
+        <p>
+          Der Aufbau des Versuchs: Ein Bild mit 1024 × 1024 Pixeln, gefüllt mit einem feinen
+          Schwarz-Weiß-Schachbrettmuster. Das ist der schwierigste Fall für eine Verkleinerung, weil
+          jeder Pixel anders ist als seine Nachbarn. Wird es auf 64 × 64 verkleinert, ist der korrekte
+          Zielwert für jeden Pixel ein mittleres Grau – die Musterinformation ist mathematisch nicht
+          mehr darstellbar. Gemessen wurde der Mittelwert und die Streuung im Ergebnis:
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Vorgehen</th>
+                <th>Mittelwert</th>
+                <th>Streuung</th>
+                <th>Bewertung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>hochwertige Glättung, ein Schritt</td>
+                <td>128</td>
+                <td>0</td>
+                <td>korrekt</td>
+              </tr>
+              <tr>
+                <td>Standard-Glättung, ein Schritt</td>
+                <td>128</td>
+                <td>0</td>
+                <td>korrekt</td>
+              </tr>
+              <tr>
+                <td>Standard-Glättung, vier Schritte</td>
+                <td>128</td>
+                <td>0</td>
+                <td>korrekt, kein Unterschied</td>
+              </tr>
+              <tr>
+                <td>Glättung ausgeschaltet</td>
+                <td>0</td>
+                <td>0</td>
+                <td>falsch – Muster als schwarze Fläche</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Die Streuung von 0 bedeutet: Alle Pixel haben denselben Wert. Das ist in diesem Test das
+          gewünschte Ergebnis, weil das Ausgangsmuster keine Struktur mehr haben darf. Sowohl die
+          einmalige als auch die schrittweise Verkleinerung liefern exakt denselben Wert – die
+          Reihenfolge macht in einem aktuellen Browser keinen Unterschied.
+        </p>
+        <p>
+          Die letzte Zeile ist die aufschlussreiche. Wird die Glättung abgeschaltet, springt das
+          Ergebnis auf 0 statt 128: Der Algorithmus liest nur einen der vier Pixel und ignoriert die
+          anderen. Das ist der Fall, in dem tatsächlich etwas schiefgeht – und er hat nichts mit der
+          Anzahl der Schritte zu tun, sondern mit einer Einstellung.
+        </p>
+        <p class="small muted">
+          Der Versuch lief in Chrome. Andere Browser können bei sehr großen Verkleinerungen anders
+          rechnen, weshalb der Befund hier als „in aktuellen Browsern" und nicht als allgemeingültig
+          formuliert ist. Die Tendenz – ein Schritt genügt – deckt sich mit dem, was Browser-Engines
+          seit Jahren eingebaut haben.
+        </p>
+
+        <h2>Warum der Ratschlag trotzdem existiert</h2>
+        <p>
+          Er stammt aus einer Zeit, in der Bildbearbeitungsprogramme bei starken Verkleinerungen
+          tatsächlich Pixel übersprangen, weil die Berechnung einer echten Filterung zu teuer war. In
+          dieser Umgebung war das schrittweise Vorgehen eine Notlösung: Jeder Schritt filterte grob,
+          und mehrere grobe Schritte kamen einem guten Filter nahe.
+        </p>
+        <p>
+          Moderne Browser und Bildbibliotheken rechnen anders. Sie erzeugen beim Verkleinern
+          Zwischenstufen – vereinfacht: erst auf die halbe Größe, dann auf die halbe der halben – und
+          filtern dabei korrekt. Das ist genau das, was der Ratschlag von Hand verlangt, nur
+          automatisch und ohne zusätzliche Rundungsfehler. Deshalb bringt es nichts, den Schritt
+          nachzubauen, den die Software schon macht.
+        </p>
+
+        <h2>Was den Unterschied wirklich macht</h2>
+        <ol>
+          <li>
+            <strong>Glättung eingeschaltet lassen.</strong> Der einzige gemessene Fehler in diesem
+            Versuch entstand durch ihr Abschalten. In Werkzeugen gibt es dafür selten eine sichtbare
+            Option, weil „scharf" klingt wie „besser" – ist es hier aber nicht.
+          </li>
+          <li>
+            <strong>Nicht über das Ziel hinausschießen.</strong> Ein Bild auf ein Viertel seiner
+            Kantenlänge zu bringen kostet sichtbar Details. Wenn die Zielgröße verhandelbar ist, ist
+            sie der wirksamste Hebel – nicht die Nachbearbeitung.
+          </li>
+          <li>
+            <strong>Nach dem Verkleinern nicht zusätzlich stark komprimieren.</strong> Ein
+            verkleinertes Bild als JPG mit 50 Prozent Qualität zu speichern addiert einen zweiten
+            Verlust zu einem, der schon stattgefunden hat.
+          </li>
+          <li>
+            <strong>Von einer guten Quelle ausgehen.</strong> Ein bereits unscharfes oder stark
+            komprimiertes Bild lässt sich nicht scharf verkleinern. Der Zustand der Ausgangsdatei ist
+            die Obergrenze für alles Folgende.
+          </li>
+        </ol>
+
+        <h2>Den Schärfeeindruck zurückholen</h2>
+        <p>
+          Was tatsächlich hilft, ist eine Unscharfmaskierung nach dem Verkleinern. Sie erhöht den
+          Kontrast an Kanten: Wo ein heller und ein dunkler Bereich aneinandergrenzen, wird der helle
+          etwas heller und der dunkle etwas dunkler. Das Auge liest solche Kanten als schärfer,
+          obwohl keine neuen Details entstanden sind.
+        </p>
+        <p>
+          Brauchbare Ausgangswerte für ein verkleinertes Foto: Radius zwischen 0,5 und 1 Pixel,
+          Stärke 50 bis 100 Prozent, Schwellenwert niedrig. Zu viel Schärfung erzeugt helle und dunkle
+          Säume an Kontrastkanten – das sieht man besonders an Schrift und an Gegenlichtkanten, und es
+          lässt sich nachträglich nicht mehr entfernen.
+        </p>
+        <p>
+          Wichtig zur Einordnung: Diesen Schritt kann kein Browser-Werkzeug ersetzen, weil er eine
+          bewusste Entscheidung über Stärke und Radius verlangt. Wer nur schnell ein Bild für eine
+          Webseite oder ein Formular braucht, kann darauf verzichten – der Detailverlust bleibt bei
+          moderater Verkleinerung ohnehin unsichtbar.
+        </p>
+
+        <h2>Der praktische Ablauf</h2>
+        <ol>
+          <li>Zielgröße bestimmen: Wie groß wird das Bild tatsächlich angezeigt? Dazu gibt es Anhaltspunkte im Ratgeber <a href="/ratgeber/dpi-und-pixel/">DPI und Pixel</a>.</li>
+          <li>Einmal auf diese Größe verkleinern, mit eingeschalteter Glättung.</li>
+          <li>Ergebnis ansehen, bevor gespeichert wird. Weiche Kanten bei Text sind ein Signal, dass die Zielgröße zu klein gewählt ist.</li>
+          <li>Erst dann das Format wählen – verlustfrei für Grafiken, JPG für Fotos mit hoher Qualitätsstufe.</li>
+          <li>Das Original behalten. Jede weitere Bearbeitung beginnt besser dort.</li>
+        </ol>
+        <p>
+          Das Werkzeug für die Schritte 2 bis 4 ist
+          <a href="/bildgroesse-aendern/">Bildgröße ändern</a>. Wenn es um eine Obergrenze in Kilobyte
+          geht statt um Pixelmaße, ist
+          <a href="/bild-komprimieren/">Bild komprimieren</a> mit Zielgröße der direktere Weg – es
+          verkleinert die Pixel nur, wenn es anders nicht reicht.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

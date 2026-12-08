@@ -227,6 +227,17 @@ hr {
   font-size: 0.86rem;
 }
 
+/* Datum der letzten inhaltlichen Änderung, siehe src/data/updates.ts.
+   Steht außerhalb von <main>, damit es nicht wie ein Absatz des Artikels
+   gelesen wird, und ohne Linie – die Seite hat oben schon genug Trennungen. */
+.page-updated {
+  margin: 0;
+  padding: 0 0 2.4rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
 .hidden {
   display: none !important;
 }

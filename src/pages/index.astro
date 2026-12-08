@@ -7,7 +7,8 @@ import DotField from '../components/reactbits/DotField.jsx';
 import GradientText from '../components/reactbits/GradientText.jsx';
 import StarBorder from '../components/reactbits/StarBorder.jsx';
 import SpotlightCard from '../components/reactbits/SpotlightCard.jsx';
-import { tools, guides } from '../data/tools';
+import { tools } from '../data/tools';
+import { ratgeber } from '../data/ratgeber';
 import { faqSchema, organizationSchema, websiteSchema, type FaqItem } from '../lib/seo';
 
 const faq: FaqItem[] = [
@@ -185,20 +186,22 @@ const jsonLd = [websiteSchema(), organizationSchema(), faqSchema(faq)];
   <section class="section">
     <div class="container">
       <div class="narrow">
-        <h2>Bilder schützen und Rechte kennen</h2>
+        <h2>Ratgeber: Formate, Größe, Druck</h2>
         <p class="muted">
-          Wer Bilder veröffentlicht, sollte wissen, wie sie geschützt werden können. Die Ratgeber
-          erklären die Grundlagen – ohne Rechtsberatung zu ersetzen.
+          Die Werkzeuge erledigen die Aufgabe, die Ratgeber erklären die Entscheidung dahinter – mit
+          gemessenen Werten statt Herstellerangaben. Wer Bilder schützen will, findet die Grundlagen
+          unter <a href="/bildschutz/">Bildschutz</a>, ohne dass eine Rechtsberatung ersetzt wird.
         </p>
       </div>
 
       <div class="grid grid--3 mt-3">
-        {guides.map(guide => (
+        {ratgeber.map(item => (
           <article class="tool-card tool-card--plain">
             <span class="tool-card__icon"><Icon name="book" /></span>
-            <h3 class="tool-card__title">{guide.title}</h3>
-            <p class="tool-card__desc">{guide.desc}</p>
-            <a class="tool-card__link" href={guide.href}>Ratgeber lesen</a>
+            <p class="small muted" style="margin: 0 0 0.2rem;">{item.topic}</p>
+            <h3 class="tool-card__title">{item.title}</h3>
+            <p class="tool-card__desc">{item.desc}</p>
+            <a class="tool-card__link" href={item.href}>Ratgeber lesen</a>
           </article>
         ))}
         <article class="tool-card tool-card--plain">

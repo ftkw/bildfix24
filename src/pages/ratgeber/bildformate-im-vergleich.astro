@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+ import { articleSchema, breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+
+const crumbs: Crumb[] = [
+  { name: 'Start', href: '/' },
+  { name: 'Ratgeber', href: '/ratgeber/' },
+  { name: 'Bildformate im Vergleich', href: '/ratgeber/bildformate-im-vergleich/' }
+];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Welches Bildformat ist das beste?',
+    a: 'Es gibt keines. JPG ist für Fotos richtig, PNG für Grafiken mit Text oder Transparenz, WebP für die Auslieferung im Web. Die Wahl hängt vom Motiv und vom Empfänger ab, nicht von einer Rangliste.'
+  },
+  {
+    q: 'Ist WebP immer kleiner als JPG?',
+    a: 'Nein. Bei vergleichbarer wahrgenommener Qualität ist WebP meist deutlich kleiner, aber die Prozentangaben beider Formate bedeuten nicht dasselbe. In einer Messung war ein WebP bei 95 Prozent größer als das JPG bei 92 Prozent.'
+  },
+  {
+    q: 'Kann ich ein Format verlustfrei umwandeln?',
+    a: 'Nur in eine Richtung: von einem verlustfreien Format in ein anderes verlustfreies. Wurde das Bild bereits verlustbehaftet gespeichert, ist die Information weg und kommt durch keinen Formatwechsel zurück.'
+  },
+  {
+    q: 'Unterstützen alle Browser AVIF?',
+    a: 'Die aktuellen Versionen von Chrome, Firefox und Safari können AVIF anzeigen; bei älteren Versionen fehlt die Unterstützung. Für Bilder, die auch außerhalb des Browsers geöffnet werden sollen, ist AVIF noch keine sichere Wahl.'
+  },
+  {
+    q: 'Warum ist mein PNG so viel größer als das JPG?',
+    a: 'Weil PNG verlustfrei speichert: Jeder Pixel wird exakt abgelegt. Bei Fotos mit feinen Farbabstufungen ergibt das ein Vielfaches der JPG-Größe. Bei einfarbigen Grafiken ist der Abstand kleiner, aber auch dort ist PNG meist nicht kleiner.'
+  }
+];
+
+const jsonLd = [
+  articleSchema({
+    headline: 'Bildformate im Vergleich: JPG, PNG, WebP, HEIC und AVIF',
+    description:
+      'Die fünf relevanten Bildformate gegenübergestellt – mit gemessenen Dateigrößen aus derselben Verarbeitung, die auch die Werkzeuge verwenden.',
+    path: '/ratgeber/bildformate-im-vergleich/',
+    datePublished: '2026-12-09'
+  }),
+  faqSchema(faq),
+  breadcrumbSchema(crumbs)
+];
+---
+
+<BaseLayout
+  title="Bildformate im Vergleich – JPG, PNG, WebP, HEIC, AVIF"
+  description="JPG, PNG, WebP, HEIC und AVIF im Vergleich: Transparenz, Kompression, Kompatibilität und gemessene Dateigrößen statt Herstellerangaben."
+  path="/ratgeber/bildformate-im-vergleich/"
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section" style="padding-top: 2.2rem;">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+
+      <div class="prose">
+        <h1>Bildformate im Vergleich</h1>
+        <p class="lead">
+          Fünf Formate, die im Alltag tatsächlich vorkommen – verglichen an dem, was die
+          Entscheidung beeinflusst: Transparenz, Kompressionsart, Kompatibilität und die Dateigröße,
+          die am Ende herauskommt.
+        </p>
+
+        <h2>Die fünf Formate in einem Satz</h2>
+        <ul>
+          <li>
+            <strong>JPG</strong> (1992): verlustbehaftet, für Fotos gebaut, wird von praktisch
+            jedem Programm geöffnet.
+          </li>
+          <li>
+            <strong>PNG</strong> (1996): verlustfrei, kann Transparenz, ideal für Grafiken mit Text
+            und klaren Kanten.
+          </li>
+          <li>
+            <strong>WebP</strong> (2010): kann beides – verlustbehaftet oder verlustfrei – dazu
+            Transparenz und Animation, deutlich kleiner als JPG bei ähnlicher Qualität.
+          </li>
+          <li>
+            <strong>HEIC</strong> (2015): verlustbehaftet auf Basis von HEVC, Standard auf iPhones,
+            außerhalb von Apple-Geräten schlecht unterstützt.
+          </li>
+          <li>
+            <strong>AVIF</strong> (2019): verlustbehaftet auf Basis von AV1, komprimiert am
+            stärksten, braucht aber aktuelle Browser.
+          </li>
+        </ul>
+
+        <h2>Die Übersicht</h2>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Transparenz</th>
+                <th>Animation</th>
+                <th>Kompression</th>
+                <th>Öffnet sich in …</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>JPG</td>
+                <td>nein</td>
+                <td>nein</td>
+                <td>verlustbehaftet</td>
+                <td>alle Programmen, Formularen, im Druck</td>
+              </tr>
+              <tr>
+                <td>PNG</td>
+                <td>ja</td>
+                <td>nein</td>
+                <td>verlustfrei</td>
+                <td>fast allen Programmen</td>
+              </tr>
+              <tr>
+                <td>WebP</td>
+                <td>ja</td>
+                <td>ja</td>
+                <td>beides möglich</td>
+                <td>aktuellen Browsern, nicht allen älteren Programmen</td>
+              </tr>
+              <tr>
+                <td>HEIC</td>
+                <td>ja</td>
+                <td>ja</td>
+                <td>verlustbehaftet</td>
+                <td>Apple-Geräten; Windows und Android nur mit Erweiterung</td>
+              </tr>
+              <tr>
+                <td>AVIF</td>
+                <td>ja</td>
+                <td>ja</td>
+                <td>verlustbehaftet</td>
+                <td>aktuellen Browsern</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Gemessene Dateigrößen</h2>
+        <p>
+          Die folgenden Werte sind in diesem Projekt entstanden: zwei echte Dateien, umgewandelt im
+          Browser über die Canvas-API, keine externe Bibliothek. Das ist wichtig, weil Browser und
+          Standalone-Encoder unterschiedlich konfiguriert sind – Werte aus verschiedenen Quellen
+          lassen sich deshalb nicht direkt nebeneinanderstellen.
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Motiv</th>
+                <th>PNG</th>
+                <th>JPG 92 %</th>
+                <th>WebP 75 %</th>
+                <th>WebP 80 %</th>
+                <th>WebP 95 %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Foto, 2400 × 1600 px</td>
+                <td>6.966 KB</td>
+                <td>916 KB</td>
+                <td>365 KB</td>
+                <td>440 KB</td>
+                <td>990 KB</td>
+              </tr>
+              <tr>
+                <td>Screenshot mit Text, 2900 × 1630 px</td>
+                <td>1.688 KB</td>
+                <td>323 KB</td>
+                <td>59 KB</td>
+                <td>67 KB</td>
+                <td>182 KB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Der wichtigste Befund: die Prozentangaben sind nicht vergleichbar</h2>
+        <p>
+          In der Tabelle steht ein Wert, der vielen Erwartungen widerspricht: Bei 95 Prozent ist das
+          WebP des Fotos mit 990 KB <strong>größer</strong> als das JPG bei 92 Prozent mit 916 KB.
+        </p>
+        <p>
+          Der Grund ist kein Fehler, sondern eine Eigenschaft der Formate. Die Qualitätsstufe ist
+          keine physikalische Größe, sondern eine Zahl auf einer herstellerspezifischen Skala. JPG bei
+          92 Prozent und WebP bei 92 Prozent bezeichnen zwei verschiedene Kompromisse. Praktisch
+          entspricht WebP bei 78 bis 82 Prozent ungefähr dem, was JPG bei 90 bis 92 Prozent liefert.
+        </p>
+        <p>
+          Für die Praxis heißt das: Wer WebP einsetzt, um Dateigröße zu sparen, muss den Regler
+          niedriger stellen als bei JPG. Wer ihn auf denselben Wert lässt, weil die Zahl nach gleicher
+          Qualität klingt, bekommt eine Datei, die größer ist als nötig – und im Fall von 95 Prozent
+          sogar größer als das JPG.
+        </p>
+
+        <h2>Wann welches Format</h2>
+        <ol>
+          <li>
+            <strong>Foto, das an Menschen oder Formulare geht:</strong> JPG. Es öffnet sich überall,
+            und bei Fotos ist der Qualitätsverlust bei 90 Prozent kaum sichtbar.
+          </li>
+          <li>
+            <strong>Foto für eine Webseite:</strong> WebP bei 78 bis 82 Prozent, mit JPG als
+            Rückfalloption für sehr alte Clients.
+          </li>
+          <li>
+            <strong>Screenshot, Grafik, Logo, Bild mit Text:</strong> PNG – oder WebP im verlustfreien
+            Modus, wenn die Datei kleiner sein soll. JPG ist hier die falsche Wahl, egal bei welcher
+            Qualitätsstufe.
+          </li>
+          <li>
+            <strong>Freigestelltes Motiv mit Transparenz:</strong> PNG oder WebP. JPG kann keine
+            Transparenz, dort wird der Hintergrund weiß.
+          </li>
+          <li>
+            <strong>Foto vom iPhone, das weitergegeben werden soll:</strong> vorher in JPG umwandeln,
+            sonst scheitert es an fremden Geräten. Mehr dazu im Ratgeber
+            <a href="/ratgeber/heic-oder-jpg/">HEIC oder JPG</a>.
+          </li>
+        </ol>
+
+        <h2>Vier Fehler, die dabei regelmäßig passieren</h2>
+        <h3>JPG für Bilder mit Text verwenden</h3>
+        <p>
+          Bei Screenshots, Folien und Diagrammen franst die Schrift aus, weil JPG die Farbinformation
+          reduziert. Der Effekt ist umso stärker, je kleiner die Schrift ist.
+        </p>
+        <h3>In PNG umwandeln und auf bessere Qualität hoffen</h3>
+        <p>
+          Ist die Quelle bereits komprimiert, kommt durch den Wechsel nichts zurück. Die Datei wird
+          nur größer.
+        </p>
+        <h3>WebP an Formulare und Druckereien schicken</h3>
+        <p>
+          Viele Upload-Felder prüfen die Dateiendung, und Druckereien erwarten JPG oder TIFF. Das
+          Format ist technisch gut, aber nicht überall akzeptiert.
+        </p>
+        <h3>Die Qualitätsstufe zwischen Formaten kopieren</h3>
+        <p>
+          Wie oben beschrieben: 80 Prozent bei JPG ist etwas anderes als 80 Prozent bei WebP. Der Wert
+          lässt sich nicht übertragen.
+        </p>
+
+        <h2>Umwandeln</h2>
+        <p>
+          Für die Richtungen, die im Alltag vorkommen, gibt es eigene Seiten:
+          <a href="/bild-konvertieren/jpg-in-png/">JPG in PNG</a>,
+          <a href="/bild-konvertieren/png-in-jpg/">PNG in JPG</a>,
+          <a href="/bild-konvertieren/jpg-in-webp/">JPG in WebP</a>,
+          <a href="/bild-konvertieren/webp-in-jpg/">WebP in JPG</a>,
+          <a href="/bild-konvertieren/webp-in-png/">WebP in PNG</a> und
+          <a href="/heic-in-jpg/">HEIC in JPG</a>.
+        </p>
+
+        <h2>Zur Nachprüfbarkeit</h2>
+        <p>
+          Diese Seite ist als Nachschlagewerk gedacht und darf zitiert werden. Die Messwerte sind mit
+          der beschriebenen Methode reproduzierbar: Bild laden, in ein Canvas zeichnen, ohne Skalierung
+          mit dem jeweiligen Format und der jeweiligen Qualitätsstufe ausgeben, Größe ablesen. Die
+          absoluten Zahlen hängen von Browser und Version ab und können um einige Prozent abweichen;
+          die Verhältnisse zwischen den Formaten sind stabil.
+        </p>
+        <p>
+          Wie die Werte in diesem Projekt entstehen, steht unter
+          <a href="/ueber-uns/">Über uns</a>.
+        </p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>
