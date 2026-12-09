@@ -31,6 +31,30 @@ export const updates: Record<string, PageUpdate> = {
     date: '2026-12-09',
     note: 'Warum Rechtsklick-Sperren und Metadaten nicht schützen, und was stattdessen wirkt.'
   },
+  '/bild-auf-1-mb-verkleinern/': {
+    date: '2026-12-09',
+    note: 'Abschnittsfragen statt Stichworte, plus Erklärung, warum Windows mehr Bytes anzeigt.'
+  },
+  '/bild-auf-500-kb-verkleinern/': {
+    date: '2026-12-09',
+    note: 'Der Unterschied zu 1 MB steht jetzt am Anfang – dort entscheidet öfter die Auflösung.'
+  },
+  '/bild-auf-100-kb-verkleinern/': {
+    date: '2026-12-09',
+    note: 'Warum das Foto bei 100 KB matschig wird, steht jetzt als Frage und Antwort oben.'
+  },
+  '/bild-fuer-e-mail-verkleinern/': {
+    date: '2026-12-09',
+    note: 'Abschnittsfragen, und warum der Anhang zu groß ist, obwohl jedes Foto passt.'
+  },
+  '/passfoto-zuschneiden/': {
+    date: '2026-12-09',
+    note: 'Abschnittsfragen, und was ein gutes Passfoto von der Aufnahme her ausmacht.'
+  },
+  '/kleinanzeigen-bilder-verkleinern/': {
+    date: '2026-12-09',
+    note: 'Abschnittsfragen, und ob mehr Fotos wirklich mehr Anfragen bringen.'
+  },
   '/ueber-uns/': {
     date: '2026-12-09',
     note: 'Wie die Messwerte in den Ratgebern entstehen, und eine korrigierte Angabe.'

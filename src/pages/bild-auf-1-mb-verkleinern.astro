@@ -36,15 +36,15 @@ const faq: FaqItem[] = [
     a: 'In den meisten Fällen ja. Ein Foto mit 3000 × 2000 Pixeln liegt als JPG bei Qualitätsstufe 85 typischerweise zwischen 1,2 und 2,5 MB. Auf 1 MB kommt man bei dieser Größe meist schon durch eine Qualitätsstufe um 75, ohne dass die Auflösung angetastet werden muss. Erst bei sehr detailreichen Motiven – Laub, Stoffmuster, Konzertfotos mit Körnung – wird zusätzlich etwas Fläche fällig.'
   },
   {
-    q: 'Sind 1 MB gleich 1000 KB?',
+    q: 'Was bedeutet 1 MB bei einem Bild genau?',
     a: 'Nicht ganz. Das Werkzeug rechnet mit 1 MB = 1024 KB, weil Betriebssysteme und die meisten Upload-Filter so zählen. Gegenüber der dezimalen Lesart (1 MB = 1000 KB) ist das rund 4,8 Prozent strenger – die Datei landet also sicher unter der Grenze, egal welche Zählweise die Gegenseite verwendet. Wer exakt an einer Grenze hängt, gibt besser 950 KB ein und hat damit fünf Prozent Luft.'
   },
   {
-    q: 'Wird mein Bild dabei unscharf?',
+    q: 'Wird mein Bild unscharf, wenn ich es auf 1 MB bringe?',
     a: 'Bei 1 MB ist der Spielraum groß genug, dass in der Regel nur die Qualitätsstufe sinkt und die Pixelzahl bleibt. Sichtbar weich wird es erst, wenn die Datei zusätzlich verkleinert werden musste – das steht dann ausdrücklich in der Ergebniszeile, inklusive der neuen Pixelmaße. Wenn dort „Auflösung auf … verkleinert“ steht, lohnt ein Blick auf die 100-Prozent-Ansicht vor dem Upload.'
   },
   {
-    q: 'Warum ist mein Bild schon unter 1 MB und trotzdem abgelehnt worden?',
+    q: 'Warum wird mein Bild abgelehnt, obwohl es unter 1 MB liegt?',
     a: 'Dann lag es fast nie an der Dateigröße. Häufige andere Gründe: Das Portal akzeptiert nur JPG, nicht PNG oder WebP; die Pixelmaße liegen über einer Obergrenze (etwa 4000 Pixel); oder die Datei enthält Metadaten, die der Filter nicht mag. Prüfe in dieser Reihenfolge: Dateityp, Pixelmaße, dann Dateigröße.'
   },
   {
@@ -52,7 +52,7 @@ const faq: FaqItem[] = [
     a: 'Das Werkzeug arbeitet mit einer Datei pro Durchlauf. Bei einer Serie lohnt sich das einzeln: Ein Innenraumfoto und ein Porträt brauchen unterschiedlich viel Budget, und die Rückmeldung pro Datei sagt dir, ob die Qualität noch vertretbar ist. Für Stapel gibt es bewusst keinen Knopf – er verleitet dazu, 40 Bilder ungeprüft zu komprimieren.'
   },
   {
-    q: 'Was ist besser: 1 MB mit voller Auflösung oder 1 MB mit weniger Pixeln?',
+    q: 'Bild verkleinern oder Qualität senken – was ist besser?',
     a: 'Für die Bildschirmansicht und für Formulare ist die volle Auflösung mit niedrigerer Qualitätsstufe fast immer die bessere Wahl: Das Motiv bleibt scharf, nur feine Texturen werden glatter. Weniger Pixel bei hoher Qualität wirkt dagegen schnell grob, weil Kanten und Details ganz verschwinden statt nur gröber zu werden. Ausnahme: Wenn das Bild noch weiterbearbeitet wird, ist Auflösung wichtiger als Dateigröße – dann lieber das Original behalten.'
   },
   {
@@ -158,7 +158,7 @@ const jsonLd = [
     </div>
 
     <div class="prose mt-4">
-      <h2>Warum 1 MB so oft die Grenze ist</h2>
+      <h2>Warum verlangen so viele Portale genau 1 MB?</h2>
       <p>
         Ein Megabyte ist der Punkt, an dem sich zwei Interessen treffen: Portale wollen viele Dateien
         pro Nutzer speichern, Absender wollen ein Foto nicht mehrfach verkleinern. Deshalb taucht
@@ -174,9 +174,9 @@ const jsonLd = [
         Schärfe, die gar nicht hätte weichen müssen.
       </p>
 
-      <h2>Qualitätsstufe statt Auflösung – die Reihenfolge ist entscheidend</h2>
+      <h2>Erst Qualität senken oder erst die Auflösung?</h2>
       <p>
-        JPG speichert Bilder in Blöcken von 8 × 8 Pixeln und beschreibt jeden Block mit weniger Daten,
+        Zuerst die Qualitätsstufe. JPG speichert Bilder in Blöcken von 8 × 8 Pixeln und beschreibt jeden Block mit weniger Daten,
         je niedriger die Qualitätsstufe steht. Bei 85 Prozent ist der Verlust für das Auge praktisch
         unsichtbar, bei 75 Prozent sieht man ihn erst in der 100-Prozent-Ansicht, und erst darunter
         beginnen glatte Flächen zu körnern. Der Weg von 2 MB auf 1 MB liegt fast immer innerhalb
@@ -190,7 +190,7 @@ const jsonLd = [
         nicht reicht.
       </p>
 
-      <h2>Was 1 MB an Auflösung trägt</h2>
+      <h2>Wie viel Auflösung passt in 1 MB?</h2>
       <p>
         Die folgenden Werte sind Erfahrungswerte für JPG bei Qualitätsstufe 80. Sie schwanken je nach
         Motiv um bis zu 50 Prozent – ein dunkles Konzertfoto braucht deutlich mehr Daten als ein
@@ -240,17 +240,19 @@ const jsonLd = [
         ein Detail ist.
       </p>
 
-      <h2>1 MB ist nicht gleich 1.000.000 Bytes</h2>
+      <h2>Warum zeigt Windows bei 1 MB mehr Bytes an?</h2>
       <p>
-        Je nach Gegenstelle bedeutet „1 MB“ entweder 1.000.000 Bytes oder 1.048.576 Bytes – ein
-        Unterschied von knapp fünf Prozent. Das Werkzeug rechnet mit der strengeren Variante, also
+        Weil Windows in Zweierpotenzen zählt: Dort ist ein Megabyte 1.048.576 Bytes, während viele
+        Portale dezimal rechnen und 1.000.000 Bytes meinen – ein Unterschied von knapp fünf Prozent.
+        Je nach Gegenstelle bedeutet „1 MB“ also entweder 1.000.000 Bytes oder 1.048.576 Bytes. Das
+        Werkzeug rechnet mit der strengeren Variante, also
         1024 KB. Damit liegt die Datei in beiden Lesarten unter der Grenze. Wenn ein Formular die
         Grenze besonders hart prüft und die Datei trotzdem abgelehnt wird, hilft es, statt 1 MB
         direkt 950 KB einzutragen: Der Unterschied ist optisch nicht messbar, der Abstand zur Grenze
         aber eindeutig.
       </p>
 
-      <h2>Wann 1 MB nicht das richtige Ziel ist</h2>
+      <h2>Wann ist 1 MB das falsche Ziel?</h2>
       <p>
         Für den Druck. Ein Bild mit 1 MB hat bei 300 dpi eine sinnvolle Fläche von etwa 13 × 18 cm –
         für ein Einzelabzug knapp ausreichend, für alles darüber zu wenig. Wer dieselbe Datei auch
