@@ -48,7 +48,21 @@ function findKey() {
 // URL 来源：优先读构建产物里的 sitemap，保证推的就是线上真实存在的地址
 function readUrls() {
   if (SINGLES.length) {
-    return SINGLES.map((u) => SITE + (u.startsWith('/') ? u : `/${u}`));
+    // 绝对 URL 直接用，相对路径才拼 SITE。否则传完整地址会被拼成
+    // `https://host/https://host/pfad`，而 IndexNow 对无效地址仍回 200，
+    // 错误就这样悄悄溜过去。
+    return SINGLES.map((u) => {
+      if (/^https?:\/\//i.test(u)) {
+        if (new URL(u).host !== HOST) {
+          throw new Error(
+            `URL 的域名是 ${new URL(u).host}，与 host ${HOST} 不一致。` +
+              ' 请设 PUBLIC_SITE_URL=https://bildfix24.de，或只传路径。'
+          );
+        }
+        return u;
+      }
+      return SITE + (u.startsWith('/') ? u : `/${u}`);
+    });
   }
   // `flat-sitemap.mjs`  führt seit dem 11.11. alles in `sitemap.xml` zusammen
   // und löscht die Kacheln. Die alte Datei bleibt als Rückfall, falls das
