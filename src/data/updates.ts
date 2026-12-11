@@ -19,6 +19,14 @@ export interface PageUpdate {
 }
 
 export const updates: Record<string, PageUpdate> = {
+  '/': {
+    date: '2026-12-11',
+    note: 'Wer die Seite betreibt, woher die Messwerte kommen und was sie nicht leistet.'
+  },
+  '/bildschutz/bilder-vor-diebstahl-schuetzen/': {
+    date: '2026-12-11',
+    note: 'Was nach einem Diebstahl zu tun ist, und welche Wasserzeichen-Werte tatsächlich wirken.'
+  },
   '/kontakt/': {
     date: '2026-12-09',
     note: 'Warum es kein Kontaktformular gibt, und wobei wir nicht helfen können.'
