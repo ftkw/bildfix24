@@ -89,3 +89,25 @@ for (const file of htmlFiles) {
   rewritten += 1;
 }
 console.log(`sitemap 引用已改为 /sitemap.xml：${rewritten}/${htmlFiles.length} 个页面`);
+
+// 最后一道闸：产物里不允许出现指向 pages.dev 的 canonical / og:url。
+// 这条规则不是洁癖。12-09 的 AdSense 拒绝理由里有"redundanter Inhalt"，
+// 来源就是 pages.dev 上的同名副本。301 已经清掉那份副本，但只要有一次
+// 不带 PUBLIC_SITE_URL 的构建被部署，canonical 就会把整站重新声明成
+// pages.dev 版本——同样的拒绝理由会再来一次，而且这次是自己造成的。
+// 需要 pages.dev 作为正式地址时，显式设 PUBLIC_SITE_URL，这条检查会让路。
+const allowPagesDev = (process.env.PUBLIC_SITE_URL ?? '').includes('pages.dev');
+if (!allowPagesDev) {
+  const offenders = htmlFiles.filter((file) =>
+    /rel="canonical" href="https:\/\/[^"]*pages\.dev/.test(fs.readFileSync(file, 'utf8'))
+  );
+  if (offenders.length) {
+    console.error(
+      `✗ ${offenders.length} 个页面的 canonical 指向 pages.dev，拒绝通过：\n  ` +
+        offenders.slice(0, 5).join('\n  ') +
+        '\n  构建时请显式设置 PUBLIC_SITE_URL=https://bildfix24.de'
+    );
+    process.exit(1);
+  }
+  console.log('canonical 检查通过：没有页面指向 pages.dev');
+}

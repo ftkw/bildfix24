@@ -16,8 +16,12 @@ const CONTENT_UPDATED = '2026-11-30';
 // Der Host steht in EINER Umgebungsvariable, damit ein Wechsel
 // (workers.dev -> eigene Domain) kein Suchen-und-Ersetzen wird:
 //   PUBLIC_SITE_URL=https://bildfix24.de npm run build
-// Ohne gesetzte Variable gilt die aktuelle Auslieferungsadresse.
-const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://bildfix24.pages.dev';
+// Ohne gesetzte Variable gilt die Produktionsdomain — NICHT die pages.dev-Adresse.
+// Grund: ein Build ohne Variable hat bisher canonical, og:url und den Sitemap-Host
+// auf bildfix24.pages.dev gesetzt. Wird so ein dist/ deployt, entsteht genau die
+// Zweitkopie, die AdSense als "redundanten Inhalt" gewertet hat. Der Fallback muss
+// deshalb auf die Domain zeigen, die zählt.
+const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://bildfix24.de';
 
 export default defineConfig({
   site: SITE_URL,

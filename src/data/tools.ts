@@ -33,7 +33,12 @@ export interface Tool {
 export const SITE = {
   name: 'bildfix24',
   domain: 'bildfix24.de' as string | null,
-  url: import.meta.env.PUBLIC_SITE_URL ?? 'https://bildfix24.pages.dev',
+  // Fallback ist die Produktionsdomain, nicht pages.dev: SITE.url speist
+  // canonical, og:url und alle JSON-LD-URLs. Ein Build ohne PUBLIC_SITE_URL
+  // würde sonst die ganze Site als pages.dev-Kopie deklarieren — genau der
+  // Fall, den AdSense als doppelten Inhalt gewertet hat. Muss mit dem
+  // Fallback in astro.config.mjs übereinstimmen.
+  url: import.meta.env.PUBLIC_SITE_URL ?? 'https://bildfix24.de',
   email: 'hallo@bildfix24.de',
   tagline: 'Bildwerkzeuge direkt im Browser',
   description:
